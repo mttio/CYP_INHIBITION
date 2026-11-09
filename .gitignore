@@ -8,3 +8,7 @@ data/
 deep_venv/
 deep_learning_project/
 .hf_cache/
+
+__pycache__
+.hf_cache/
+.DS_Storegit

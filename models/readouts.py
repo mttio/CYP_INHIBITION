@@ -57,6 +57,7 @@ class ResidualMLPReadout(nn.Module):
         hidden_dim=512,
         num_layers=3,
         dropout=0.1,
+        expansion=2,
     ):
         super().__init__()
 
@@ -69,6 +70,7 @@ class ResidualMLPReadout(nn.Module):
             ResidualLayer(
                 hidden_dim,
                 dropout=dropout,
+                expansion=expansion
             )
             for _ in range(num_layers-1)
         ])

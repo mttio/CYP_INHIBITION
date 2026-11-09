@@ -1,0 +1,7 @@
+- task=classification
+- model=morgan_rdkit_mlp
+- readout.hidden_dim=128
+- readout.num_layers=4
+- readout.dropout=0.2
+- train.epochs=150
+- model.readout_lr=2.0e-5

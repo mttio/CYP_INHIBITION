@@ -1,0 +1,7 @@
+Could not override 'num_layers'.
+To append to your config use +num_layers=5
+Key 'num_layers' is not in struct
+    full_key: num_layers
+    object_type=dict
+
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.

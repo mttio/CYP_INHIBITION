@@ -64,6 +64,7 @@ class AtomJEPAModel(nn.Module):
         # we can use it to make sure our randomized conformers
         # are used in training only.
         # validation and test will still be using conformer-0
+
         random_conformer = shuffle and self.cfg.get('random_conformer', False)
         dataset = Conformers(frame, self.folder, targets,
                              random_conformer=random_conformer, seed=torch.initial_seed())

@@ -96,8 +96,8 @@ def train_torch(cfg, train, val, targets, task, data, out):
         std = torch.tensor(train[targets].std(ddof=0).to_numpy(), dtype=torch.float32,
                            device=model.device).clamp_min(1e-6)
     batch_size = cfg.train.batch_size
-    train_loader = model.loader(train, targets, batch_size, shuffle=True)
-    val_loader = model.loader(val, targets, batch_size)
+    train_loader: torch.utils.data.DataLoader = model.loader(train, targets, batch_size, shuffle=True)
+    val_loader: torch.utils.data.DataLoader = model.loader(val, targets, batch_size)
     optimizer = torch.optim.AdamW(model.param_groups(), weight_decay=cfg.train.weight_decay)
     best = float('inf')
     for epoch in range(1, cfg.train.epochs + 1):
@@ -107,6 +107,7 @@ def train_torch(cfg, train, val, targets, task, data, out):
         model.train()
         loss_sum, observed = 0., 0
         for batch in train_loader:
+
             y = batch['y'].to(model.device)
             loss = masked_loss(model(batch).float(), y, task, mean, std)
             if loss is None:

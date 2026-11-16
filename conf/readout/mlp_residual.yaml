@@ -1,0 +1,5 @@
+type: mlp_residual
+hidden_dim: 128
+num_layers: 4     # Linear layers, including the output layer
+dropout: 0.2
+expansion: 2

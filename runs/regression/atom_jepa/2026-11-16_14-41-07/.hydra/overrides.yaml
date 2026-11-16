@@ -1,0 +1,3 @@
+- model=atom_jepa
+- model.conformers_folder=conformers_k10
+- model.random_conformer=false

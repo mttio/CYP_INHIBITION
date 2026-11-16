@@ -11,9 +11,12 @@ model:
   freeze_encoder: false   # true trains only the readout head
   encoder_lr: 1.0e-5
   readout_lr: 1.0e-3
+  conformers_folder: conformers  #default conformers folder. Use conformers_k10 for 10 conformers
+  random_conformer: false        #enables random conformer selection among the k available ones
 
 train:
   epochs: 20
   batch_size: 8
   weight_decay: 1.0e-4
   grad_clip: 1.0
+

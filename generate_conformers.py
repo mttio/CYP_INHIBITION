@@ -79,7 +79,7 @@ def main():
     folder.mkdir(exist_ok=True)
     config = {'k': args.k, 'seed': args.seed, 'rdkit': rdBase.rdkitVersion,      # since we don't care about training split sizes in this file we replace them with value 'k'
               'protocol': 'atom-jepa-' + ATOM_JEPA_VERSION}
-    manifest_path = folder / 'manifest.json'                                     
+    manifest_path = folder / 'multiple_conformers_manifest.json'                                     
     if manifest_path.exists() and json.loads(manifest_path.read_text())['config'] != config:
         raise ValueError(f'Settings changed; delete {folder} or use another --k')  # added 'k'
     manifest_path.write_text(json.dumps({'config': config}, indent=2))           # no need for sha256 because the hashed keys were already generated in prepare_data.py

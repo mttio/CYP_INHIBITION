@@ -39,7 +39,7 @@ class ResidualLayer(nn.Module):
         self.layers = nn.Sequential(
             nn.LayerNorm(dim),
             nn.Linear(dim, in_dim),
-            nn.GELU(),
+            nn.ReLU(),
             nn.Dropout(p=dropout),
             nn.Linear(in_dim, dim),
             nn.Dropout(p=dropout),
@@ -63,7 +63,7 @@ class ResidualMLPReadout(nn.Module):
 
         self.input = nn.Sequential(
             nn.Linear(in_dim, hidden_dim),
-            nn.GELU(),
+            nn.ReLU(),
         )
 
         self.layers = nn.Sequential(*[

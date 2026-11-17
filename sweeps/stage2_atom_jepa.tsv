@@ -1,15 +1,22 @@
 # Stage 2 Atom-JEPA sweep: random-conformer training, then ONE setting at a time.
 # Columns (tab-separated): name <TAB> model <TAB> Hydra overrides (space-separated).
 # Read with: IFS=$'\t' read -r name model overrides
-# Run every line for BOTH tasks (regression, classification) and 3 seeds (42, 43, 44).
-# Compare configs on the MEAN validation score over seeds; do not look at test metrics yet.
+# Run every line for BOTH tasks (regression, classification) with seed 42 (one seed per config).
+# Submit a stage with sweeps/submit_stage.sh, summarise with sweeps/collect_results.py.
+# With one seed, treat small differences as ties. Compare on validation; do not look at test yet.
 # Needs data/conformers_k10/ from generate_conformers.sh (K=10) before any k10 line runs.
+#
+# --- Stage T: 1-epoch checks before the real runs (regression only is enough)
+# T_k10_fixed must reproduce T_k1 exactly (conformer-0 = baseline geometry); T_k10_random must run.
+T_k1	atom_jepa	train.epochs=1
+T_k10_fixed	atom_jepa	train.epochs=1 model.conformers_folder=conformers_k10 model.random_conformer=false
+T_k10_random	atom_jepa	train.epochs=1 model.conformers_folder=conformers_k10 model.random_conformer=true
 #
 # atom_jepa defaults: encoder_lr=1e-5, readout_lr=1e-3, weight_decay=1e-4, batch_size=8,
 #                     readout mlp hidden_dim=512, num_layers=3, dropout=0.1
 # epochs=40 everywhere: the best validation epoch is kept, so 40 also covers 20/30.
 #
-# --- Stage A: does random-conformer training help? 2 configs x 2 tasks x 3 seeds = 12 jobs
+# --- Stage A: does random-conformer training help? 2 configs x 2 tasks = 4 jobs
 A_k1	atom_jepa	train.epochs=40
 A_k10_random	atom_jepa	train.epochs=40 model.conformers_folder=conformers_k10 model.random_conformer=true
 #
@@ -17,7 +24,7 @@ A_k10_random	atom_jepa	train.epochs=40 model.conformers_folder=conformers_k10 mo
 # BASE if k10_random wins: train.epochs=40 model.conformers_folder=conformers_k10 model.random_conformer=true
 # BASE if k1 wins:         train.epochs=40
 # The Stage A winner is the reference; no separate default line is needed.
-# 8 configs x 2 tasks x 3 seeds = 48 jobs
+# 8 configs x 2 tasks = 16 jobs
 B_enc3e-5	atom_jepa	model.encoder_lr=3e-5
 B_enc1e-4	atom_jepa	model.encoder_lr=1e-4
 B_ro3e-4	atom_jepa	model.readout_lr=3e-4

@@ -1,0 +1,5 @@
+type: mlp_adaptive_residual
+hidden_dim: 32
+num_layers: 3     # Linear layers, including the output layer
+dropout: 0.4
+expansion: 4

@@ -85,78 +85,71 @@ class ResidualMLPReadout(nn.Module):
         return self.output(x)
 
 
-# class ResidualLayer(nn.Module):
-#     def __init__(
-#         self,
-#         dim: int,
-#         expansion: int = 2,
-#         dropout: float = 0.1,
-#         initial_scale: float = 0.1,
-#     ):
-#         super().__init__()
 
-#         hidden_dim = dim * expansion
+class AdaptiveResidualLayer(nn.Module):
+    def __init__(self, dim, expansion=4, dropout=0.1):
+        super().__init__()
 
-#         self.layers = nn.Sequential(
-#             nn.LayerNorm(dim),
-#             nn.Linear(dim, hidden_dim),
-#             nn.GELU(),
-#             nn.Dropout(dropout),
-#             nn.Linear(hidden_dim, dim),
-#             nn.Dropout(dropout),
-#         )
+        self.alpha = nn.Parameter(torch.tensor(0.0))
 
-#         self.scale = nn.Parameter(
-#             torch.full((dim,), initial_scale)
-#         )
+        self.layers = nn.Sequential(
+            nn.LayerNorm(dim),
+            nn.Linear(dim, expansion * dim),
+            nn.GELU(),
+            nn.Dropout(dropout),
+            nn.Linear(expansion * dim, dim),
+            nn.Dropout(dropout),
+        )
 
-#     def forward(self, x):
-#         return x + self.scale * self.layers(x)
+    def forward(self, x):
+        return x + self.alpha * self.layers(x)
+    
 
 
-# class ResidualMLPReadout(nn.Module):
-#     def __init__(
-#         self,
-#         in_dim,
-#         n_targets,
-#         hidden_dim=512,
-#         num_layers=3,
-#         expansion=2,
-#         dropout=0.1,
-#         input_dropout=0.05,
-#         initial_scale=0.1,
-#     ):
-#         super().__init__()
+class AdaptiveResidualMLPReadout(nn.Module):
+    def __init__(
+        self,
+        in_dim,
+        n_targets,
+        hidden_dim=32,
+        num_layers=3,
+        expansion=4,
+        dropout=0.1,
+    ):
+        super().__init__()
 
-#         if num_layers < 1:
-#             raise ValueError("num_layers must be at least 1")
+        if num_layers < 1:
+            raise ValueError("num_layers must be at least 1")
 
-#         self.input = nn.Sequential(
-#             nn.Dropout(input_dropout),
-#             nn.Linear(in_dim, hidden_dim),
-#             nn.GELU(),
-#         )
+        self.input = nn.Sequential(
+            nn.Linear(in_dim, hidden_dim),
+            nn.GELU(),
+        )
 
-#         self.layers = nn.Sequential(*[
-#             ResidualLayer(
-#                 hidden_dim,
-#                 expansion=expansion,
-#                 dropout=dropout,
-#                 initial_scale=initial_scale,
-#             )
-#             for _ in range(num_layers - 1)
-#         ])
+        self.layers = nn.Sequential(*[
+            ResidualLayer(
+                hidden_dim,
+                expansion=expansion,
+                dropout=dropout,
+            )
+            for _ in range(num_layers - 1)
+        ])
 
-#         self.output = nn.Sequential(
-#             nn.Linear(hidden_dim, n_targets),
-#         )
+        self.output = nn.Sequential(
+            nn.Linear(hidden_dim, n_targets),
+        )
 
-#     def forward(self, x):
-#         x = self.input(x)
-#         x = self.layers(x)
-#         return self.output(x)
+    def forward(self, x):
+        x = self.input(x)
+        x = self.layers(x)
+        return self.output(x)
 
-READOUTS = {'linear': LinearReadout, 'mlp': MLPReadout, "mlp_residual": ResidualMLPReadout}
+READOUTS = {
+    'linear': LinearReadout, 
+    'mlp': MLPReadout, 
+    "mlp_residual": ResidualMLPReadout, 
+    "mlp_adaptive_residual": AdaptiveResidualMLPReadout,
+}
 
 
 def build_readout(cfg, in_dim, n_targets):

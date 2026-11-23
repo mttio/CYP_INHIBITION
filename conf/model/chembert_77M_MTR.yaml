@@ -4,15 +4,15 @@ defaults:
   - override /readout: mlp
 
 model:
-  name: chembert
-  type: chembert
+  name: chembert_77M_MTR
+  type: chembert_77M_MTR
   freeze_encoder: false   # true trains only the readout head
   encoder_lr: 1.0e-5
   readout_lr: 1.0e-3
   
 train:
   epochs: 20
-  batch_size: 8
+  batch_size: 64
   weight_decay: 1.0e-4
   grad_clip: 1.0
 

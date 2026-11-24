@@ -1,0 +1,1831 @@
+===== runs/classification/atom_jepa/2026-11-12_01-06-07
+task: classification
+data: data
+seed: 42
+device: cuda
+readout:
+  type: mlp
+  hidden_dim: 512
+  num_layers: 3
+  dropout: 0.1
+model:
+  name: atom_jepa
+  type: atom_jepa
+  checkpoint: molecules
+  precision: bf16
+  freeze_encoder: false
+  encoder_lr: 1.0e-05
+  readout_lr: 0.001
+train:
+  epochs: 20
+  batch_size: 8
+  weight_decay: 0.0001
+  grad_clip: 1.0
+
+===== runs/classification/atom_jepa/2026-11-12_08-02-46
+task: classification
+data: data_mix
+seed: 42
+device: cuda
+readout:
+  type: mlp
+  hidden_dim: 512
+  num_layers: 3
+  dropout: 0.1
+model:
+  name: atom_jepa
+  type: atom_jepa
+  checkpoint: molecules
+  precision: bf16
+  freeze_encoder: false
+  encoder_lr: 1.0e-05
+  readout_lr: 0.001
+train:
+  epochs: 20
+  batch_size: 8
+  weight_decay: 0.0001
+  grad_clip: 1.0
+
+===== runs/classification/atom_jepa/2026-11-12_18-46-32
+task: classification
+data: data_recal
+seed: 42
+device: cuda
+readout:
+  type: mlp
+  hidden_dim: 512
+  num_layers: 3
+  dropout: 0.1
+model:
+  name: atom_jepa
+  type: atom_jepa
+  checkpoint: molecules
+  precision: bf16
+  freeze_encoder: false
+  encoder_lr: 1.0e-05
+  readout_lr: 0.001
+train:
+  epochs: 20
+  batch_size: 8
+  weight_decay: 0.0001
+  grad_clip: 1.0
+
+===== runs/classification/morgan_rdkit_lgbm/2026-11-09_15-00-19
+task: classification
+data: data
+seed: 42
+device: cuda
+readout:
+  type: mlp
+  hidden_dim: 512
+  num_layers: 3
+  dropout: 0.1
+model:
+  name: morgan_rdkit_lgbm
+  type: lightgbm
+  featurizers:
+  - morgan
+  - rdkit
+  morgan:
+    radius: 2
+    n_bits: 1024
+    use_counts: true
+  feature_workers: 4
+  early_stopping_rounds: 200
+  params:
+    n_estimators: 5000
+    learning_rate: 0.03
+    num_leaves: 31
+    min_child_samples: 20
+    subsample: 0.8
+    subsample_freq: 1
+    colsample_bytree: 0.3
+    reg_lambda: 1.0
+    n_jobs: 4
+
+===== runs/classification/morgan_rdkit_lgbm/2026-11-11_15-24-35
+task: classification
+data: data
+seed: 42
+device: cpu
+readout:
+  type: mlp
+  hidden_dim: 512
+  num_layers: 3
+  dropout: 0.1
+model:
+  name: morgan_rdkit_lgbm
+  type: lightgbm
+  featurizers:
+  - morgan
+  - rdkit
+  morgan:
+    radius: 2
+    n_bits: 1024
+    use_counts: true
+  feature_workers: 4
+  early_stopping_rounds: 200
+  params:
+    n_estimators: 5000
+    learning_rate: 0.03
+    num_leaves: 31
+    min_child_samples: 20
+    subsample: 0.8
+    subsample_freq: 1
+    colsample_bytree: 0.3
+    reg_lambda: 1.0
+    n_jobs: 4
+
+===== runs/classification/morgan_rdkit_lgbm/2026-11-11_15-53-09
+task: classification
+data: data
+seed: 42
+device: cpu
+readout:
+  type: mlp
+  hidden_dim: 512
+  num_layers: 3
+  dropout: 0.1
+model:
+  name: morgan_rdkit_lgbm
+  type: lightgbm
+  featurizers:
+  - morgan
+  - rdkit
+  morgan:
+    radius: 2
+    n_bits: 1024
+    use_counts: true
+  feature_workers: 4
+  early_stopping_rounds: 200
+  params:
+    n_estimators: 5000
+    learning_rate: 0.03
+    num_leaves: 31
+    min_child_samples: 20
+    subsample: 0.8
+    subsample_freq: 1
+    colsample_bytree: 0.3
+    reg_lambda: 1.0
+    n_jobs: 4
+
+===== runs/classification/morgan_rdkit_lgbm/2026-11-12_18-31-09
+task: classification
+data: data_mix
+seed: 42
+device: cpu
+readout:
+  type: mlp
+  hidden_dim: 512
+  num_layers: 3
+  dropout: 0.1
+model:
+  name: morgan_rdkit_lgbm
+  type: lightgbm
+  featurizers:
+  - morgan
+  - rdkit
+  morgan:
+    radius: 2
+    n_bits: 1024
+    use_counts: true
+  feature_workers: 4
+  early_stopping_rounds: 200
+  params:
+    n_estimators: 5000
+    learning_rate: 0.03
+    num_leaves: 31
+    min_child_samples: 20
+    subsample: 0.8
+    subsample_freq: 1
+    colsample_bytree: 0.3
+    reg_lambda: 1.0
+    n_jobs: 4
+
+===== runs/classification/morgan_rdkit_lgbm/2026-11-23_17-37-47
+task: classification
+data: data_snr1k
+seed: 42
+device: cpu
+readout:
+  type: mlp
+  hidden_dim: 512
+  num_layers: 3
+  dropout: 0.1
+model:
+  name: morgan_rdkit_lgbm
+  type: lightgbm
+  featurizers:
+  - morgan
+  - rdkit
+  morgan:
+    radius: 2
+    n_bits: 1024
+    use_counts: true
+  feature_workers: 4
+  early_stopping_rounds: 200
+  params:
+    n_estimators: 5000
+    learning_rate: 0.03
+    num_leaves: 31
+    min_child_samples: 20
+    subsample: 0.8
+    subsample_freq: 1
+    colsample_bytree: 0.3
+    reg_lambda: 1.0
+    n_jobs: 4
+
+===== runs/classification/morgan_rdkit_lgbm/2026-11-23_17-38-09
+task: classification
+data: data_snr3k
+seed: 42
+device: cpu
+readout:
+  type: mlp
+  hidden_dim: 512
+  num_layers: 3
+  dropout: 0.1
+model:
+  name: morgan_rdkit_lgbm
+  type: lightgbm
+  featurizers:
+  - morgan
+  - rdkit
+  morgan:
+    radius: 2
+    n_bits: 1024
+    use_counts: true
+  feature_workers: 4
+  early_stopping_rounds: 200
+  params:
+    n_estimators: 5000
+    learning_rate: 0.03
+    num_leaves: 31
+    min_child_samples: 20
+    subsample: 0.8
+    subsample_freq: 1
+    colsample_bytree: 0.3
+    reg_lambda: 1.0
+    n_jobs: 4
+
+===== runs/classification/morgan_rdkit_lgbm/2026-11-23_17-38-49
+task: classification
+data: data_snr6k
+seed: 42
+device: cpu
+readout:
+  type: mlp
+  hidden_dim: 512
+  num_layers: 3
+  dropout: 0.1
+model:
+  name: morgan_rdkit_lgbm
+  type: lightgbm
+  featurizers:
+  - morgan
+  - rdkit
+  morgan:
+    radius: 2
+    n_bits: 1024
+    use_counts: true
+  feature_workers: 4
+  early_stopping_rounds: 200
+  params:
+    n_estimators: 5000
+    learning_rate: 0.03
+    num_leaves: 31
+    min_child_samples: 20
+    subsample: 0.8
+    subsample_freq: 1
+    colsample_bytree: 0.3
+    reg_lambda: 1.0
+    n_jobs: 4
+
+===== runs/classification/morgan_rdkit_lgbm/2026-11-23_17-39-32
+task: classification
+data: data_rand3k
+seed: 42
+device: cpu
+readout:
+  type: mlp
+  hidden_dim: 512
+  num_layers: 3
+  dropout: 0.1
+model:
+  name: morgan_rdkit_lgbm
+  type: lightgbm
+  featurizers:
+  - morgan
+  - rdkit
+  morgan:
+    radius: 2
+    n_bits: 1024
+    use_counts: true
+  feature_workers: 4
+  early_stopping_rounds: 200
+  params:
+    n_estimators: 5000
+    learning_rate: 0.03
+    num_leaves: 31
+    min_child_samples: 20
+    subsample: 0.8
+    subsample_freq: 1
+    colsample_bytree: 0.3
+    reg_lambda: 1.0
+    n_jobs: 4
+
+===== runs/classification/morgan_rdkit_lgbm/2026-11-23_17-40-16
+task: classification
+data: data_recal
+seed: 42
+device: cpu
+readout:
+  type: mlp
+  hidden_dim: 512
+  num_layers: 3
+  dropout: 0.1
+model:
+  name: morgan_rdkit_lgbm
+  type: lightgbm
+  featurizers:
+  - morgan
+  - rdkit
+  morgan:
+    radius: 2
+    n_bits: 1024
+    use_counts: true
+  feature_workers: 4
+  early_stopping_rounds: 200
+  params:
+    n_estimators: 5000
+    learning_rate: 0.03
+    num_leaves: 31
+    min_child_samples: 20
+    subsample: 0.8
+    subsample_freq: 1
+    colsample_bytree: 0.3
+    reg_lambda: 1.0
+    n_jobs: 4
+
+===== runs/regression/atom_jepa/2026-11-11_17-10-01
+task: regression
+data: data_mix
+seed: 42
+device: cuda
+readout:
+  type: mlp
+  hidden_dim: 512
+  num_layers: 3
+  dropout: 0.1
+model:
+  name: atom_jepa
+  type: atom_jepa
+  checkpoint: molecules
+  precision: bf16
+  freeze_encoder: false
+  encoder_lr: 1.0e-05
+  readout_lr: 0.001
+train:
+  epochs: 20
+  batch_size: 8
+  weight_decay: 0.0001
+  grad_clip: 1.0
+
+===== runs/regression/atom_jepa/2026-11-11_23-03-10
+task: regression
+data: data
+seed: 42
+device: cuda
+readout:
+  type: mlp
+  hidden_dim: 512
+  num_layers: 3
+  dropout: 0.1
+model:
+  name: atom_jepa
+  type: atom_jepa
+  checkpoint: molecules
+  precision: bf16
+  freeze_encoder: false
+  encoder_lr: 1.0e-05
+  readout_lr: 0.001
+train:
+  epochs: 20
+  batch_size: 8
+  weight_decay: 0.0001
+  grad_clip: 1.0
+
+===== runs/regression/atom_jepa/2026-11-12_18-37-20
+task: regression
+data: data_recal
+seed: 42
+device: cuda
+readout:
+  type: mlp
+  hidden_dim: 512
+  num_layers: 3
+  dropout: 0.1
+model:
+  name: atom_jepa
+  type: atom_jepa
+  checkpoint: molecules
+  precision: bf16
+  freeze_encoder: false
+  encoder_lr: 1.0e-05
+  readout_lr: 0.001
+train:
+  epochs: 20
+  batch_size: 8
+  weight_decay: 0.0001
+  grad_clip: 1.0
+
+===== runs/regression/atom_jepa/2026-11-23_14-02-01
+task: regression
+data: data
+seed: 42
+device: cuda
+readout:
+  type: mlp
+  hidden_dim: 64
+  num_layers: 3
+  dropout: 0.1
+model:
+  name: atom_jepa
+  type: atom_jepa
+  checkpoint: molecules
+  precision: fp32
+  freeze_encoder: false
+  encoder_lr: 1.0e-05
+  readout_lr: 0.0003
+train:
+  epochs: 20
+  batch_size: 16
+  weight_decay: 0.0001
+  grad_clip: 1.0
+
+===== runs/regression/atom_jepa/2026-11-23_18-35-20
+task: regression
+data: data
+seed: 42
+device: cuda
+readout:
+  type: mlp
+  hidden_dim: 128
+  num_layers: 3
+  dropout: 0.1
+model:
+  name: atom_jepa
+  type: atom_jepa
+  checkpoint: molecules
+  precision: fp32
+  freeze_encoder: false
+  encoder_lr: 1.0e-05
+  readout_lr: 0.0003
+train:
+  epochs: 20
+  batch_size: 16
+  weight_decay: 0.0001
+  grad_clip: 1.0
+
+===== runs/regression/atom_jepa/2026-11-24_01-06-15
+task: regression
+data: data
+seed: 42
+device: cuda
+readout:
+  type: mlp
+  hidden_dim: 64
+  num_layers: 3
+  dropout: 0.1
+model:
+  name: atom_jepa
+  type: atom_jepa
+  checkpoint: molecules
+  precision: fp32
+  freeze_encoder: false
+  encoder_lr: 3.0e-05
+  readout_lr: 0.001
+train:
+  epochs: 20
+  batch_size: 16
+  weight_decay: 0.0001
+  grad_clip: 1.0
+
+===== runs/regression/atom_jepa/2026-11-24_05-32-51
+task: regression
+data: data
+seed: 42
+device: cuda
+readout:
+  type: mlp
+  hidden_dim: 256
+  num_layers: 3
+  dropout: 0.1
+model:
+  name: atom_jepa
+  type: atom_jepa
+  checkpoint: molecules
+  precision: fp32
+  freeze_encoder: false
+  encoder_lr: 1.0e-05
+  readout_lr: 0.0003
+train:
+  epochs: 20
+  batch_size: 16
+  weight_decay: 0.0001
+  grad_clip: 1.0
+
+===== runs/regression/atom_jepa/2026-11-24_09-22-43
+task: regression
+data: data
+seed: 42
+device: cuda
+readout:
+  type: mlp
+  hidden_dim: 512
+  num_layers: 3
+  dropout: 0.1
+model:
+  name: atom_jepa
+  type: atom_jepa
+  checkpoint: molecules
+  precision: fp32
+  freeze_encoder: false
+  encoder_lr: 1.0e-05
+  readout_lr: 0.0003
+train:
+  epochs: 20
+  batch_size: 16
+  weight_decay: 0.0001
+  grad_clip: 1.0
+
+===== runs/regression/morgan_rdkit_lgbm/2026-11-09_15-08-36
+task: regression
+data: data
+seed: 42
+device: cuda
+readout:
+  type: mlp
+  hidden_dim: 512
+  num_layers: 3
+  dropout: 0.1
+model:
+  name: morgan_rdkit_lgbm
+  type: lightgbm
+  featurizers:
+  - morgan
+  - rdkit
+  morgan:
+    radius: 2
+    n_bits: 1024
+    use_counts: true
+  feature_workers: 4
+  early_stopping_rounds: 200
+  params:
+    n_estimators: 5000
+    learning_rate: 0.01
+    num_leaves: 63
+    min_child_samples: 20
+    subsample: 0.8
+    subsample_freq: 1
+    colsample_bytree: 0.3
+    reg_lambda: 1.0
+    n_jobs: 4
+
+===== runs/regression/morgan_rdkit_lgbm/2026-11-11_15-24-35
+task: regression
+data: data
+seed: 42
+device: cpu
+readout:
+  type: mlp
+  hidden_dim: 512
+  num_layers: 3
+  dropout: 0.1
+model:
+  name: morgan_rdkit_lgbm
+  type: lightgbm
+  featurizers:
+  - morgan
+  - rdkit
+  morgan:
+    radius: 2
+    n_bits: 1024
+    use_counts: true
+  feature_workers: 4
+  early_stopping_rounds: 200
+  params:
+    n_estimators: 5000
+    learning_rate: 0.03
+    num_leaves: 31
+    min_child_samples: 20
+    subsample: 0.8
+    subsample_freq: 1
+    colsample_bytree: 0.3
+    reg_lambda: 1.0
+    n_jobs: 4
+
+===== runs/regression/morgan_rdkit_lgbm/2026-11-11_15-51-57
+task: regression
+data: data
+seed: 42
+device: cpu
+readout:
+  type: mlp
+  hidden_dim: 512
+  num_layers: 3
+  dropout: 0.1
+model:
+  name: morgan_rdkit_lgbm
+  type: lightgbm
+  featurizers:
+  - morgan
+  - rdkit
+  morgan:
+    radius: 2
+    n_bits: 1024
+    use_counts: true
+  feature_workers: 4
+  early_stopping_rounds: 200
+  params:
+    n_estimators: 5000
+    learning_rate: 0.03
+    num_leaves: 31
+    min_child_samples: 20
+    subsample: 0.8
+    subsample_freq: 1
+    colsample_bytree: 0.3
+    reg_lambda: 1.0
+    n_jobs: 4
+
+===== runs/regression/morgan_rdkit_lgbm/2026-11-12_18-31-09
+task: regression
+data: data_mix
+seed: 42
+device: cpu
+readout:
+  type: mlp
+  hidden_dim: 512
+  num_layers: 3
+  dropout: 0.1
+model:
+  name: morgan_rdkit_lgbm
+  type: lightgbm
+  featurizers:
+  - morgan
+  - rdkit
+  morgan:
+    radius: 2
+    n_bits: 1024
+    use_counts: true
+  feature_workers: 4
+  early_stopping_rounds: 200
+  params:
+    n_estimators: 5000
+    learning_rate: 0.03
+    num_leaves: 31
+    min_child_samples: 20
+    subsample: 0.8
+    subsample_freq: 1
+    colsample_bytree: 0.3
+    reg_lambda: 1.0
+    n_jobs: 4
+
+===== runs/regression/morgan_rdkit_lgbm/2026-11-23_17-37-22
+task: regression
+data: data_snr1k
+seed: 42
+device: cpu
+readout:
+  type: mlp
+  hidden_dim: 512
+  num_layers: 3
+  dropout: 0.1
+model:
+  name: morgan_rdkit_lgbm
+  type: lightgbm
+  featurizers:
+  - morgan
+  - rdkit
+  morgan:
+    radius: 2
+    n_bits: 1024
+    use_counts: true
+  feature_workers: 4
+  early_stopping_rounds: 200
+  params:
+    n_estimators: 5000
+    learning_rate: 0.03
+    num_leaves: 31
+    min_child_samples: 20
+    subsample: 0.8
+    subsample_freq: 1
+    colsample_bytree: 0.3
+    reg_lambda: 1.0
+    n_jobs: 4
+
+===== runs/regression/morgan_rdkit_lgbm/2026-11-23_17-37-51
+task: regression
+data: data_snr3k
+seed: 42
+device: cpu
+readout:
+  type: mlp
+  hidden_dim: 512
+  num_layers: 3
+  dropout: 0.1
+model:
+  name: morgan_rdkit_lgbm
+  type: lightgbm
+  featurizers:
+  - morgan
+  - rdkit
+  morgan:
+    radius: 2
+    n_bits: 1024
+    use_counts: true
+  feature_workers: 4
+  early_stopping_rounds: 200
+  params:
+    n_estimators: 5000
+    learning_rate: 0.03
+    num_leaves: 31
+    min_child_samples: 20
+    subsample: 0.8
+    subsample_freq: 1
+    colsample_bytree: 0.3
+    reg_lambda: 1.0
+    n_jobs: 4
+
+===== runs/regression/morgan_rdkit_lgbm/2026-11-23_17-38-21
+task: regression
+data: data_snr6k
+seed: 42
+device: cpu
+readout:
+  type: mlp
+  hidden_dim: 512
+  num_layers: 3
+  dropout: 0.1
+model:
+  name: morgan_rdkit_lgbm
+  type: lightgbm
+  featurizers:
+  - morgan
+  - rdkit
+  morgan:
+    radius: 2
+    n_bits: 1024
+    use_counts: true
+  feature_workers: 4
+  early_stopping_rounds: 200
+  params:
+    n_estimators: 5000
+    learning_rate: 0.03
+    num_leaves: 31
+    min_child_samples: 20
+    subsample: 0.8
+    subsample_freq: 1
+    colsample_bytree: 0.3
+    reg_lambda: 1.0
+    n_jobs: 4
+
+===== runs/regression/morgan_rdkit_lgbm/2026-11-23_17-39-12
+task: regression
+data: data_rand3k
+seed: 42
+device: cpu
+readout:
+  type: mlp
+  hidden_dim: 512
+  num_layers: 3
+  dropout: 0.1
+model:
+  name: morgan_rdkit_lgbm
+  type: lightgbm
+  featurizers:
+  - morgan
+  - rdkit
+  morgan:
+    radius: 2
+    n_bits: 1024
+    use_counts: true
+  feature_workers: 4
+  early_stopping_rounds: 200
+  params:
+    n_estimators: 5000
+    learning_rate: 0.03
+    num_leaves: 31
+    min_child_samples: 20
+    subsample: 0.8
+    subsample_freq: 1
+    colsample_bytree: 0.3
+    reg_lambda: 1.0
+    n_jobs: 4
+
+===== runs/regression/morgan_rdkit_lgbm/2026-11-23_17-39-42
+task: regression
+data: data_recal
+seed: 42
+device: cpu
+readout:
+  type: mlp
+  hidden_dim: 512
+  num_layers: 3
+  dropout: 0.1
+model:
+  name: morgan_rdkit_lgbm
+  type: lightgbm
+  featurizers:
+  - morgan
+  - rdkit
+  morgan:
+    radius: 2
+    n_bits: 1024
+    use_counts: true
+  feature_workers: 4
+  early_stopping_rounds: 200
+  params:
+    n_estimators: 5000
+    learning_rate: 0.03
+    num_leaves: 31
+    min_child_samples: 20
+    subsample: 0.8
+    subsample_freq: 1
+    colsample_bytree: 0.3
+    reg_lambda: 1.0
+    n_jobs: 4
+
+===== runs/regression/morgan_rdkit_lgbm/2026-11-23_18-31-33
+task: regression
+data: data_near3k
+seed: 42
+device: cpu
+readout:
+  type: mlp
+  hidden_dim: 512
+  num_layers: 3
+  dropout: 0.1
+model:
+  name: morgan_rdkit_lgbm
+  type: lightgbm
+  featurizers:
+  - morgan
+  - rdkit
+  morgan:
+    radius: 2
+    n_bits: 1024
+    use_counts: true
+  feature_workers: 4
+  early_stopping_rounds: 200
+  params:
+    n_estimators: 5000
+    learning_rate: 0.03
+    num_leaves: 31
+    min_child_samples: 20
+    subsample: 0.8
+    subsample_freq: 1
+    colsample_bytree: 0.3
+    reg_lambda: 1.0
+    n_jobs: 4
+
+===== runs/regression/morgan_rdkit_lgbm/2026-11-23_18-33-44
+task: regression
+data: data_quant
+seed: 42
+device: cpu
+readout:
+  type: mlp
+  hidden_dim: 512
+  num_layers: 3
+  dropout: 0.1
+model:
+  name: morgan_rdkit_lgbm
+  type: lightgbm
+  featurizers:
+  - morgan
+  - rdkit
+  morgan:
+    radius: 2
+    n_bits: 1024
+    use_counts: true
+  feature_workers: 4
+  early_stopping_rounds: 200
+  params:
+    n_estimators: 5000
+    learning_rate: 0.03
+    num_leaves: 31
+    min_child_samples: 20
+    subsample: 0.8
+    subsample_freq: 1
+    colsample_bytree: 0.3
+    reg_lambda: 1.0
+    n_jobs: 4
+
+===== runs/regression/morgan_rdkit_lgbm/2026-11-23_18-35-00
+task: regression
+data: data_quant3k
+seed: 42
+device: cpu
+readout:
+  type: mlp
+  hidden_dim: 512
+  num_layers: 3
+  dropout: 0.1
+model:
+  name: morgan_rdkit_lgbm
+  type: lightgbm
+  featurizers:
+  - morgan
+  - rdkit
+  morgan:
+    radius: 2
+    n_bits: 1024
+    use_counts: true
+  feature_workers: 4
+  early_stopping_rounds: 200
+  params:
+    n_estimators: 5000
+    learning_rate: 0.03
+    num_leaves: 31
+    min_child_samples: 20
+    subsample: 0.8
+    subsample_freq: 1
+    colsample_bytree: 0.3
+    reg_lambda: 1.0
+    n_jobs: 4
+
+===== runs/regression/morgan_rdkit_lgbm/2026-11-24_10-41-34
+task: regression
+data: data_far3k
+seed: 42
+device: cpu
+readout:
+  type: mlp
+  hidden_dim: 512
+  num_layers: 3
+  dropout: 0.1
+model:
+  name: morgan_rdkit_lgbm
+  type: lightgbm
+  featurizers:
+  - morgan
+  - rdkit
+  morgan:
+    radius: 2
+    n_bits: 1024
+    use_counts: true
+  feature_workers: 4
+  early_stopping_rounds: 200
+  params:
+    n_estimators: 5000
+    learning_rate: 0.03
+    num_leaves: 31
+    min_child_samples: 20
+    subsample: 0.8
+    subsample_freq: 1
+    colsample_bytree: 0.3
+    reg_lambda: 1.0
+    n_jobs: 4
+
+===== runs/regression/morgan_rdkit_mlp/2026-11-23_17-27-07
+task: regression
+data: data
+seed: 43
+device: cpu
+readout:
+  type: mlp
+  hidden_dim: 512
+  num_layers: 3
+  dropout: 0.1
+model:
+  name: morgan_rdkit_mlp
+  type: features
+  featurizers:
+  - morgan
+  - rdkit
+  morgan:
+    radius: 2
+    n_bits: 1024
+    use_counts: true
+  scaling: quantile
+  readout_lr: 0.001
+  feature_workers: 4
+train:
+  epochs: 100
+  batch_size: 64
+  weight_decay: 0.01
+  grad_clip: 10.0
+
+===== runs/regression/morgan_rdkit_mlp/2026-11-23_17-28-05
+task: regression
+data: data
+seed: 44
+device: cpu
+readout:
+  type: mlp
+  hidden_dim: 512
+  num_layers: 3
+  dropout: 0.1
+model:
+  name: morgan_rdkit_mlp
+  type: features
+  featurizers:
+  - morgan
+  - rdkit
+  morgan:
+    radius: 2
+    n_bits: 1024
+    use_counts: true
+  scaling: quantile
+  readout_lr: 0.001
+  feature_workers: 4
+train:
+  epochs: 100
+  batch_size: 64
+  weight_decay: 0.01
+  grad_clip: 10.0
+
+===== runs/regression/morgan_rdkit_mlp/2026-11-23_17-28-15
+task: regression
+data: data_mix
+seed: 42
+device: cpu
+readout:
+  type: mlp
+  hidden_dim: 512
+  num_layers: 3
+  dropout: 0.1
+model:
+  name: morgan_rdkit_mlp
+  type: features
+  featurizers:
+  - morgan
+  - rdkit
+  morgan:
+    radius: 2
+    n_bits: 1024
+    use_counts: true
+  scaling: quantile
+  readout_lr: 0.001
+  feature_workers: 4
+train:
+  epochs: 100
+  batch_size: 64
+  weight_decay: 0.01
+  grad_clip: 10.0
+
+===== runs/regression/morgan_rdkit_mlp/2026-11-23_17-28-31
+task: regression
+data: data_mix
+seed: 43
+device: cpu
+readout:
+  type: mlp
+  hidden_dim: 512
+  num_layers: 3
+  dropout: 0.1
+model:
+  name: morgan_rdkit_mlp
+  type: features
+  featurizers:
+  - morgan
+  - rdkit
+  morgan:
+    radius: 2
+    n_bits: 1024
+    use_counts: true
+  scaling: quantile
+  readout_lr: 0.001
+  feature_workers: 4
+train:
+  epochs: 100
+  batch_size: 64
+  weight_decay: 0.01
+  grad_clip: 10.0
+
+===== runs/regression/morgan_rdkit_mlp/2026-11-23_17-28-32
+task: regression
+data: data_mix
+seed: 44
+device: cpu
+readout:
+  type: mlp
+  hidden_dim: 512
+  num_layers: 3
+  dropout: 0.1
+model:
+  name: morgan_rdkit_mlp
+  type: features
+  featurizers:
+  - morgan
+  - rdkit
+  morgan:
+    radius: 2
+    n_bits: 1024
+    use_counts: true
+  scaling: quantile
+  readout_lr: 0.001
+  feature_workers: 4
+train:
+  epochs: 100
+  batch_size: 64
+  weight_decay: 0.01
+  grad_clip: 10.0
+
+===== runs/regression/morgan_rdkit_mlp/2026-11-23_17-29-09
+task: regression
+data: data_snr3k
+seed: 42
+device: cpu
+readout:
+  type: mlp
+  hidden_dim: 512
+  num_layers: 3
+  dropout: 0.1
+model:
+  name: morgan_rdkit_mlp
+  type: features
+  featurizers:
+  - morgan
+  - rdkit
+  morgan:
+    radius: 2
+    n_bits: 1024
+    use_counts: true
+  scaling: quantile
+  readout_lr: 0.001
+  feature_workers: 4
+train:
+  epochs: 100
+  batch_size: 64
+  weight_decay: 0.01
+  grad_clip: 10.0
+
+===== runs/regression/morgan_rdkit_mlp/2026-11-23_17-31-51
+task: regression
+data: data_snr3k
+seed: 43
+device: cpu
+readout:
+  type: mlp
+  hidden_dim: 512
+  num_layers: 3
+  dropout: 0.1
+model:
+  name: morgan_rdkit_mlp
+  type: features
+  featurizers:
+  - morgan
+  - rdkit
+  morgan:
+    radius: 2
+    n_bits: 1024
+    use_counts: true
+  scaling: quantile
+  readout_lr: 0.001
+  feature_workers: 4
+train:
+  epochs: 100
+  batch_size: 64
+  weight_decay: 0.01
+  grad_clip: 10.0
+
+===== runs/regression/morgan_rdkit_mlp/2026-11-23_17-32-44
+task: regression
+data: data_snr3k
+seed: 44
+device: cpu
+readout:
+  type: mlp
+  hidden_dim: 512
+  num_layers: 3
+  dropout: 0.1
+model:
+  name: morgan_rdkit_mlp
+  type: features
+  featurizers:
+  - morgan
+  - rdkit
+  morgan:
+    radius: 2
+    n_bits: 1024
+    use_counts: true
+  scaling: quantile
+  readout_lr: 0.001
+  feature_workers: 4
+train:
+  epochs: 100
+  batch_size: 64
+  weight_decay: 0.01
+  grad_clip: 10.0
+
+===== runs/regression/morgan_rdkit_mlp/2026-11-23_17-32-45
+task: regression
+data: data_rand3k
+seed: 42
+device: cpu
+readout:
+  type: mlp
+  hidden_dim: 512
+  num_layers: 3
+  dropout: 0.1
+model:
+  name: morgan_rdkit_mlp
+  type: features
+  featurizers:
+  - morgan
+  - rdkit
+  morgan:
+    radius: 2
+    n_bits: 1024
+    use_counts: true
+  scaling: quantile
+  readout_lr: 0.001
+  feature_workers: 4
+train:
+  epochs: 100
+  batch_size: 64
+  weight_decay: 0.01
+  grad_clip: 10.0
+
+===== runs/regression/morgan_rdkit_mlp/2026-11-23_17-33-21
+task: regression
+data: data_rand3k
+seed: 43
+device: cpu
+readout:
+  type: mlp
+  hidden_dim: 512
+  num_layers: 3
+  dropout: 0.1
+model:
+  name: morgan_rdkit_mlp
+  type: features
+  featurizers:
+  - morgan
+  - rdkit
+  morgan:
+    radius: 2
+    n_bits: 1024
+    use_counts: true
+  scaling: quantile
+  readout_lr: 0.001
+  feature_workers: 4
+train:
+  epochs: 100
+  batch_size: 64
+  weight_decay: 0.01
+  grad_clip: 10.0
+
+===== runs/regression/morgan_rdkit_mlp/2026-11-23_17-33-52
+task: regression
+data: data_rand3k
+seed: 44
+device: cpu
+readout:
+  type: mlp
+  hidden_dim: 512
+  num_layers: 3
+  dropout: 0.1
+model:
+  name: morgan_rdkit_mlp
+  type: features
+  featurizers:
+  - morgan
+  - rdkit
+  morgan:
+    radius: 2
+    n_bits: 1024
+    use_counts: true
+  scaling: quantile
+  readout_lr: 0.001
+  feature_workers: 4
+train:
+  epochs: 100
+  batch_size: 64
+  weight_decay: 0.01
+  grad_clip: 10.0
+
+===== runs/regression/morgan_rdkit_mlp/2026-11-23_17-41-19
+task: regression
+data: data
+seed: 42
+device: cpu
+readout:
+  type: mlp
+  hidden_dim: 512
+  num_layers: 3
+  dropout: 0.1
+model:
+  name: morgan_rdkit_mlp
+  type: features
+  featurizers:
+  - morgan
+  - rdkit
+  morgan:
+    radius: 2
+    n_bits: 1024
+    use_counts: true
+  scaling: quantile
+  readout_lr: 0.001
+  feature_workers: 4
+train:
+  epochs: 100
+  batch_size: 64
+  weight_decay: 0.01
+  grad_clip: 10.0
+
+===== runs/regression/morgan_rdkit_mlp/2026-11-23_17-41-24
+task: regression
+data: data_snr1k
+seed: 42
+device: cpu
+readout:
+  type: mlp
+  hidden_dim: 512
+  num_layers: 3
+  dropout: 0.1
+model:
+  name: morgan_rdkit_mlp
+  type: features
+  featurizers:
+  - morgan
+  - rdkit
+  morgan:
+    radius: 2
+    n_bits: 1024
+    use_counts: true
+  scaling: quantile
+  readout_lr: 0.001
+  feature_workers: 4
+train:
+  epochs: 100
+  batch_size: 64
+  weight_decay: 0.01
+  grad_clip: 10.0
+
+===== runs/regression/morgan_rdkit_mlp/2026-11-23_17-42-26
+task: regression
+data: data_snr1k
+seed: 43
+device: cpu
+readout:
+  type: mlp
+  hidden_dim: 512
+  num_layers: 3
+  dropout: 0.1
+model:
+  name: morgan_rdkit_mlp
+  type: features
+  featurizers:
+  - morgan
+  - rdkit
+  morgan:
+    radius: 2
+    n_bits: 1024
+    use_counts: true
+  scaling: quantile
+  readout_lr: 0.001
+  feature_workers: 4
+train:
+  epochs: 100
+  batch_size: 64
+  weight_decay: 0.01
+  grad_clip: 10.0
+
+===== runs/regression/morgan_rdkit_mlp/2026-11-23_17-42-39
+task: regression
+data: data_snr1k
+seed: 44
+device: cpu
+readout:
+  type: mlp
+  hidden_dim: 512
+  num_layers: 3
+  dropout: 0.1
+model:
+  name: morgan_rdkit_mlp
+  type: features
+  featurizers:
+  - morgan
+  - rdkit
+  morgan:
+    radius: 2
+    n_bits: 1024
+    use_counts: true
+  scaling: quantile
+  readout_lr: 0.001
+  feature_workers: 4
+train:
+  epochs: 100
+  batch_size: 64
+  weight_decay: 0.01
+  grad_clip: 10.0
+
+===== runs/regression/morgan_rdkit_mlp/2026-11-23_17-42-59
+task: regression
+data: data_snr6k
+seed: 42
+device: cpu
+readout:
+  type: mlp
+  hidden_dim: 512
+  num_layers: 3
+  dropout: 0.1
+model:
+  name: morgan_rdkit_mlp
+  type: features
+  featurizers:
+  - morgan
+  - rdkit
+  morgan:
+    radius: 2
+    n_bits: 1024
+    use_counts: true
+  scaling: quantile
+  readout_lr: 0.001
+  feature_workers: 4
+train:
+  epochs: 100
+  batch_size: 64
+  weight_decay: 0.01
+  grad_clip: 10.0
+
+===== runs/regression/morgan_rdkit_mlp/2026-11-23_17-43-09
+task: regression
+data: data_snr6k
+seed: 43
+device: cpu
+readout:
+  type: mlp
+  hidden_dim: 512
+  num_layers: 3
+  dropout: 0.1
+model:
+  name: morgan_rdkit_mlp
+  type: features
+  featurizers:
+  - morgan
+  - rdkit
+  morgan:
+    radius: 2
+    n_bits: 1024
+    use_counts: true
+  scaling: quantile
+  readout_lr: 0.001
+  feature_workers: 4
+train:
+  epochs: 100
+  batch_size: 64
+  weight_decay: 0.01
+  grad_clip: 10.0
+
+===== runs/regression/morgan_rdkit_mlp/2026-11-23_17-43-37
+task: regression
+data: data_snr6k
+seed: 44
+device: cpu
+readout:
+  type: mlp
+  hidden_dim: 512
+  num_layers: 3
+  dropout: 0.1
+model:
+  name: morgan_rdkit_mlp
+  type: features
+  featurizers:
+  - morgan
+  - rdkit
+  morgan:
+    radius: 2
+    n_bits: 1024
+    use_counts: true
+  scaling: quantile
+  readout_lr: 0.001
+  feature_workers: 4
+train:
+  epochs: 100
+  batch_size: 64
+  weight_decay: 0.01
+  grad_clip: 10.0
+
+===== runs/regression/morgan_rdkit_mlp/2026-11-23_18-31-33
+task: regression
+data: data_near3k
+seed: 44
+device: cpu
+readout:
+  type: mlp
+  hidden_dim: 512
+  num_layers: 3
+  dropout: 0.1
+model:
+  name: morgan_rdkit_mlp
+  type: features
+  featurizers:
+  - morgan
+  - rdkit
+  morgan:
+    radius: 2
+    n_bits: 1024
+    use_counts: true
+  scaling: quantile
+  readout_lr: 0.001
+  feature_workers: 4
+train:
+  epochs: 100
+  batch_size: 64
+  weight_decay: 0.01
+  grad_clip: 10.0
+
+===== runs/regression/morgan_rdkit_mlp/2026-11-23_18-32-47
+task: regression
+data: data_far3k
+seed: 42
+device: cpu
+readout:
+  type: mlp
+  hidden_dim: 512
+  num_layers: 3
+  dropout: 0.1
+model:
+  name: morgan_rdkit_mlp
+  type: features
+  featurizers:
+  - morgan
+  - rdkit
+  morgan:
+    radius: 2
+    n_bits: 1024
+    use_counts: true
+  scaling: quantile
+  readout_lr: 0.001
+  feature_workers: 4
+train:
+  epochs: 100
+  batch_size: 64
+  weight_decay: 0.01
+  grad_clip: 10.0
+
+===== runs/regression/morgan_rdkit_mlp/2026-11-23_18-33-14
+task: regression
+data: data_far3k
+seed: 43
+device: cpu
+readout:
+  type: mlp
+  hidden_dim: 512
+  num_layers: 3
+  dropout: 0.1
+model:
+  name: morgan_rdkit_mlp
+  type: features
+  featurizers:
+  - morgan
+  - rdkit
+  morgan:
+    radius: 2
+    n_bits: 1024
+    use_counts: true
+  scaling: quantile
+  readout_lr: 0.001
+  feature_workers: 4
+train:
+  epochs: 100
+  batch_size: 64
+  weight_decay: 0.01
+  grad_clip: 10.0
+
+===== runs/regression/morgan_rdkit_mlp/2026-11-23_18-33-20
+task: regression
+data: data_far3k
+seed: 44
+device: cpu
+readout:
+  type: mlp
+  hidden_dim: 512
+  num_layers: 3
+  dropout: 0.1
+model:
+  name: morgan_rdkit_mlp
+  type: features
+  featurizers:
+  - morgan
+  - rdkit
+  morgan:
+    radius: 2
+    n_bits: 1024
+    use_counts: true
+  scaling: quantile
+  readout_lr: 0.001
+  feature_workers: 4
+train:
+  epochs: 100
+  batch_size: 64
+  weight_decay: 0.01
+  grad_clip: 10.0
+
+===== runs/regression/morgan_rdkit_mlp/2026-11-23_18-34-30
+task: regression
+data: data_quant
+seed: 43
+device: cpu
+readout:
+  type: mlp
+  hidden_dim: 512
+  num_layers: 3
+  dropout: 0.1
+model:
+  name: morgan_rdkit_mlp
+  type: features
+  featurizers:
+  - morgan
+  - rdkit
+  morgan:
+    radius: 2
+    n_bits: 1024
+    use_counts: true
+  scaling: quantile
+  readout_lr: 0.001
+  feature_workers: 4
+train:
+  epochs: 100
+  batch_size: 64
+  weight_decay: 0.01
+  grad_clip: 10.0
+
+===== runs/regression/morgan_rdkit_mlp/2026-11-23_18-34-36
+task: regression
+data: data_quant
+seed: 42
+device: cpu
+readout:
+  type: mlp
+  hidden_dim: 512
+  num_layers: 3
+  dropout: 0.1
+model:
+  name: morgan_rdkit_mlp
+  type: features
+  featurizers:
+  - morgan
+  - rdkit
+  morgan:
+    radius: 2
+    n_bits: 1024
+    use_counts: true
+  scaling: quantile
+  readout_lr: 0.001
+  feature_workers: 4
+train:
+  epochs: 100
+  batch_size: 64
+  weight_decay: 0.01
+  grad_clip: 10.0
+
+===== runs/regression/morgan_rdkit_mlp/2026-11-23_18-34-51
+task: regression
+data: data_quant
+seed: 44
+device: cpu
+readout:
+  type: mlp
+  hidden_dim: 512
+  num_layers: 3
+  dropout: 0.1
+model:
+  name: morgan_rdkit_mlp
+  type: features
+  featurizers:
+  - morgan
+  - rdkit
+  morgan:
+    radius: 2
+    n_bits: 1024
+    use_counts: true
+  scaling: quantile
+  readout_lr: 0.001
+  feature_workers: 4
+train:
+  epochs: 100
+  batch_size: 64
+  weight_decay: 0.01
+  grad_clip: 10.0
+
+===== runs/regression/morgan_rdkit_mlp/2026-11-23_18-35-12
+task: regression
+data: data_quant3k
+seed: 42
+device: cpu
+readout:
+  type: mlp
+  hidden_dim: 512
+  num_layers: 3
+  dropout: 0.1
+model:
+  name: morgan_rdkit_mlp
+  type: features
+  featurizers:
+  - morgan
+  - rdkit
+  morgan:
+    radius: 2
+    n_bits: 1024
+    use_counts: true
+  scaling: quantile
+  readout_lr: 0.001
+  feature_workers: 4
+train:
+  epochs: 100
+  batch_size: 64
+  weight_decay: 0.01
+  grad_clip: 10.0
+
+===== runs/regression/morgan_rdkit_mlp/2026-11-23_18-35-21
+task: regression
+data: data_quant3k
+seed: 43
+device: cpu
+readout:
+  type: mlp
+  hidden_dim: 512
+  num_layers: 3
+  dropout: 0.1
+model:
+  name: morgan_rdkit_mlp
+  type: features
+  featurizers:
+  - morgan
+  - rdkit
+  morgan:
+    radius: 2
+    n_bits: 1024
+    use_counts: true
+  scaling: quantile
+  readout_lr: 0.001
+  feature_workers: 4
+train:
+  epochs: 100
+  batch_size: 64
+  weight_decay: 0.01
+  grad_clip: 10.0
+
+===== runs/regression/morgan_rdkit_mlp/2026-11-23_18-35-50
+task: regression
+data: data_quant3k
+seed: 44
+device: cpu
+readout:
+  type: mlp
+  hidden_dim: 512
+  num_layers: 3
+  dropout: 0.1
+model:
+  name: morgan_rdkit_mlp
+  type: features
+  featurizers:
+  - morgan
+  - rdkit
+  morgan:
+    radius: 2
+    n_bits: 1024
+    use_counts: true
+  scaling: quantile
+  readout_lr: 0.001
+  feature_workers: 4
+train:
+  epochs: 100
+  batch_size: 64
+  weight_decay: 0.01
+  grad_clip: 10.0
+
+===== runs/regression/morgan_rdkit_mlp/2026-11-24_10-41-34
+task: regression
+data: data_near3k
+seed: 42
+device: cpu
+readout:
+  type: mlp
+  hidden_dim: 512
+  num_layers: 3
+  dropout: 0.1
+model:
+  name: morgan_rdkit_mlp
+  type: features
+  featurizers:
+  - morgan
+  - rdkit
+  morgan:
+    radius: 2
+    n_bits: 1024
+    use_counts: true
+  scaling: quantile
+  readout_lr: 0.001
+  feature_workers: 4
+train:
+  epochs: 100
+  batch_size: 64
+  weight_decay: 0.01
+  grad_clip: 10.0
+

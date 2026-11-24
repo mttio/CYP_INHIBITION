@@ -1,0 +1,8 @@
+- model=atom_jepa
+- task=regression
+- seed=42
+- device=cuda
+- readout=linear
+- model.conformers_folder=conformers_k10
+- model.random_conformer=false
+- train.epochs=1

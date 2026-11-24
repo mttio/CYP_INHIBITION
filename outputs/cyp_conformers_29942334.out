@@ -1,0 +1,139 @@
+Generating 10 conformers for 6143 molecules into data/conformers_k10
+Conformers 100/6143
+Conformers 200/6143
+Conformers 300/6143
+Conformers 400/6143
+Conformers 500/6143
+Conformers 600/6143
+Conformers 700/6143
+Conformers 800/6143
+Conformers 900/6143
+Conformers 1000/6143
+Conformers 1100/6143
+Conformers 1200/6143
+Conformers 1300/6143
+Conformers 1400/6143
+Conformers 1500/6143
+Conformers 1600/6143
+Conformers 1700/6143
+Conformers 1800/6143
+Conformers 1900/6143
+Conformers 2000/6143
+Conformers 2100/6143
+Conformers 2200/6143
+Conformers 2300/6143
+Conformers 2400/6143
+Conformers 2500/6143
+Conformers 2600/6143
+Conformers 2700/6143
+Conformers 2800/6143
+Conformers 2900/6143
+Conformers 3000/6143
+Conformers 3100/6143
+Conformers 3200/6143
+Conformers 3300/6143
+Conformers 3400/6143
+Conformers 3500/6143
+Conformers 3600/6143
+Conformers 3700/6143
+Conformers 3800/6143
+Conformers 3900/6143
+Conformers 4000/6143
+Conformers 4100/6143
+Conformers 4200/6143
+Conformers 4300/6143
+Conformers 4400/6143
+Conformers 4500/6143
+Conformers 4600/6143
+Conformers 4700/6143
+Conformers 4800/6143
+Conformers 4900/6143
+Conformers 5000/6143
+Conformers 5100/6143
+Conformers 5200/6143
+Conformers 5300/6143
+Conformers 5400/6143
+Conformers 5500/6143
+Conformers 5600/6143
+Conformers 5700/6143
+Conformers 5800/6143
+Conformers 5900/6143
+Conformers 6000/6143
+Conformers 6100/6143
+Conformers 6143/6143
+{
+  "molecules": 6143,
+  "all_k_generated": 6143,
+  "fallback_to_original": 0,
+  "missing_original": 0,
+  "heavy_atom_rmsd_mean": 1.7629,
+  "heavy_atom_rmsd_median": 1.7437
+}
+
+------------------------------------------------------------
+Sender: LSF System <lsfadmin@hpc.dtu.dk>
+Subject: Job 29942334: <cyp_conformers> in cluster <dcc> Done
+
+Job <cyp_conformers> was submitted from host <n-62-27-21> by user <s262130> in cluster <dcc> at Mon Nov  9 16:09:02 2026
+Job was executed on host(s) <8*n-62-29-14>, in queue <hpc>, as user <s262130> in cluster <dcc> at Mon Nov  9 16:09:04 2026
+</zhome/cc/6/231735> was used as the home directory.
+</zhome/cc/6/231735/project_repo> was used as the working directory.
+Started at Mon Nov  9 16:09:04 2026
+Terminated at Mon Nov  9 16:20:57 2026
+Results reported at Mon Nov  9 16:20:57 2026
+
+Your job looked like:
+
+------------------------------------------------------------
+# LSBATCH: User input
+#!/bin/bash
+#BSUB -q hpc
+#BSUB -J cyp_conformers
+#BSUB -n 8
+#BSUB -R "span[hosts=1]"
+#BSUB -R "rusage[mem=2GB]"
+#BSUB -W 08:00
+#BSUB -o outputs/cyp_conformers_%J.out
+#BSUB -e outputs/cyp_conformers_%J.err
+set -euo pipefail
+
+# Writes K conformers per molecule to data/conformers_k<K>/ for the existing splits:
+#   bsub < generate_conformers.sh                 (K=10)
+#   bsub -env "K=5" < generate_conformers.sh
+# Rerunning resumes: finished molecules are skipped.
+K="${K:-10}"
+
+# Submit from the starter directory. Set up this venv BEFORE submitting.
+cd "${LS_SUBCWD:?Submit using bsub from the starter directory}"
+source "${CYP_VENV:-$PWD/.venv}/bin/activate"
+export OMP_NUM_THREADS=1
+export MKL_NUM_THREADS=1
+
+[[ -f data/manifest.json ]] || { echo "Missing data/manifest.json; run prepare_data.sh first" >&2; exit 2; }
+python -u generate_conformers.py --data data --k "$K" --workers 8
+
+------------------------------------------------------------
+
+Successfully completed.
+
+Resource usage summary:
+
+    CPU time :                                   5437.48 sec.
+    Max Memory :                                 677 MB
+    Average Memory :                             601.14 MB
+    Total Requested Memory :                     16384.00 MB
+    Delta Memory :                               15707.00 MB
+    Max Swap :                                   -
+    Max Processes :                              12
+    Max Threads :                                15
+    Run time :                                   713 sec.
+    Turnaround time :                            715 sec.
+
+The output (if any) is above this job summary.
+
+
+
+PS:
+
+Read file <outputs/cyp_conformers_29942334.err> for stderr output of this job.
+

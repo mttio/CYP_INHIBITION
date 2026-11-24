@@ -1,6 +1,6 @@
 #!/bin/bash
 #BSUB -q gpuv100
-#BSUB -J "cyp_finetune[1-47]%2”
+#BSUB -J "cyp_finetune[1-47]%2"
 #BSUB -n 4
 #BSUB -R "span[hosts=1]"
 #BSUB -R "rusage[mem=8GB]"

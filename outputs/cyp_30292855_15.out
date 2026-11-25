@@ -1,0 +1,122 @@
+Wed Nov 25 03:52:46 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.196.07             Driver Version: 580.196.07     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  Tesla V100-PCIE-32GB           On  |   00000000:58:00.0 Off |                    0 |
+| N/A   32C    P0             29W /  250W |       0MiB /  32768MiB |      0%   E. Process |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+PyTorch: 2.6.0+cu124
+CUDA: 12.4
+GPU: Tesla V100-PCIE-32GB
+==========================================
+Job ID: 30292855
+Array task: 15 / 48
+Configuration: enc_1e-5_read_1e-3_wd_1e-3_hidden_256_batch_16
+==========================================
+
+------------------------------------------------------------
+Sender: LSF System <lsfadmin@hpc.dtu.dk>
+Subject: Job 30292855[15]: <cyp_finetune[1-47]%2> in cluster <dcc> Exited
+
+Job <cyp_finetune[1-47]%2> was submitted from host <gbarlogin1> by user <s262130> in cluster <dcc> at Mon Nov 23 14:02:12 2026
+Job was executed on host(s) <4*n-62-11-15>, in queue <gpuv100>, as user <s262130> in cluster <dcc> at Wed Nov 25 03:52:45 2026
+</zhome/cc/6/231735> was used as the home directory.
+</zhome/cc/6/231735/project_repo> was used as the working directory.
+Started at Wed Nov 25 03:52:45 2026
+Terminated at Wed Nov 25 03:52:49 2026
+Results reported at Wed Nov 25 03:52:49 2026
+
+Your job looked like:
+
+------------------------------------------------------------
+# LSBATCH: User input
+#!/bin/bash
+#BSUB -q gpuv100
+#BSUB -J "cyp_finetune[1-47]%2"
+#BSUB -n 4
+#BSUB -R "span[hosts=1]"
+#BSUB -R "rusage[mem=8GB]"
+#BSUB -gpu "num=1:mode=exclusive_process"
+#BSUB -W 05:00
+#BSUB -o outputs/cyp_%J_%I.out
+#BSUB -e outputs/cyp_%J_%I.err
+
+set -euo pipefail
+
+MODEL="${MODEL:-atom_jepa}"
+TASK="${TASK:-regression}"
+
+# Submit from the starter directory
+cd "${LS_SUBCWD:?Submit using bsub from the starter directory}"
+
+# Load Python environment
+module load python3/3.11.13
+source "${CYP_VENV:-$PWD/.venv}/bin/activate"
+
+# CPU and GPU settings
+export OMP_NUM_THREADS=4
+export MKL_NUM_THREADS=4
+export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+export HF_HOME="${HF_HOME:-$PWD/.hf_cache}"
+
+# Create output directories
+mkdir -p outputs/completed
+
+# Validate model
+[[ -f "conf/model/$MODEL.yaml" ]] || {
+    echo "Unknown MODEL=$MODEL" >&2
+    exit 2
+}
+
+# Validate task
+case "$TASK" in
+    regression|classification) ;;
+    *)
+        echo "Invalid TASK=$TASK" >&2
+        exit 2
+        ;;
+esac
+
+# Check GPU availability
+nvidia-smi
+
+
+(... more ...)
+------------------------------------------------------------
+
+Exited with exit code 127.
+
+Resource usage summary:
+
+    CPU time :                                   2.06 sec.
+    Max Memory :                                 -
+    Average Memory :                             -
+    Total Requested Memory :                     32768.00 MB
+    Delta Memory :                               -
+    Max Swap :                                   -
+    Max Processes :                              -
+    Max Threads :                                -
+    Run time :                                   4 sec.
+    Turnaround time :                            136237 sec.
+
+The output (if any) is above this job summary.
+
+
+
+PS:
+
+Read file <outputs/cyp_30292855_15.err> for stderr output of this job.
+

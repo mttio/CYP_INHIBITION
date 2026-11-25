@@ -94,3 +94,98 @@ starting epoch 33
 starting epoch 34
 {"epoch": 34, "train_loss": 0.06228322185851097, "CYP2D6_is_TDI": {"MCC": 0.11344580955929662, "AUROC": 0.5777492633780059, "AP": 0.35495983521167485, "n": 230, "positive_fraction": 0.27391304347826084}, "CYP3A4_is_TDI": {"MCC": 0.22230056054015554, "AUROC": 0.7598297349482184, "AP": 0.40920506272071255, "n": 530, "positive_fraction": 0.2037735849056604}, "macro_MCC": 0.1678731850497261}
 starting epoch 35
+{"epoch": 35, "train_loss": 0.05205288538765834, "CYP2D6_is_TDI": {"MCC": 0.1202408282291254, "AUROC": 0.5936222792510217, "AP": 0.3788181242457392, "n": 230, "positive_fraction": 0.27391304347826084}, "CYP3A4_is_TDI": {"MCC": 0.26813364414545426, "AUROC": 0.7675640688081447, "AP": 0.42875290233378194, "n": 530, "positive_fraction": 0.2037735849056604}, "macro_MCC": 0.19418723618728984}
+starting epoch 36
+{"epoch": 36, "train_loss": 0.08227009101116296, "CYP2D6_is_TDI": {"MCC": 0.19105154999531798, "AUROC": 0.6153882710768938, "AP": 0.39159120883813436, "n": 230, "positive_fraction": 0.27391304347826084}, "CYP3A4_is_TDI": {"MCC": 0.2741615949312091, "AUROC": 0.7697472353870457, "AP": 0.43505934569294324, "n": 530, "positive_fraction": 0.2037735849056604}, "macro_MCC": 0.23260657246326355}
+starting epoch 37
+{"epoch": 37, "train_loss": 0.09085410842370606, "CYP2D6_is_TDI": {"MCC": 0.16278354069544465, "AUROC": 0.5820739473434084, "AP": 0.3791831253818474, "n": 230, "positive_fraction": 0.27391304347826084}, "CYP3A4_is_TDI": {"MCC": 0.2749105717134175, "AUROC": 0.7615850447604002, "AP": 0.42982070135521533, "n": 530, "positive_fraction": 0.2037735849056604}, "macro_MCC": 0.21884705620443107}
+starting epoch 38
+{"epoch": 38, "train_loss": 0.04626699749949023, "CYP2D6_is_TDI": {"MCC": 0.15589113271808983, "AUROC": 0.629217754966258, "AP": 0.4086443693947554, "n": 230, "positive_fraction": 0.27391304347826084}, "CYP3A4_is_TDI": {"MCC": 0.31007752278160816, "AUROC": 0.7651395471300684, "AP": 0.4349452403906184, "n": 530, "positive_fraction": 0.2037735849056604}, "macro_MCC": 0.232984327749849}
+starting epoch 39
+{"epoch": 39, "train_loss": 0.054372426022237824, "CYP2D6_is_TDI": {"MCC": 0.08774330708611852, "AUROC": 0.5730443874156449, "AP": 0.35208892725021523, "n": 230, "positive_fraction": 0.27391304347826084}, "CYP3A4_is_TDI": {"MCC": 0.23938978645072834, "AUROC": 0.7705261541162015, "AP": 0.42536561513346005, "n": 530, "positive_fraction": 0.2037735849056604}, "macro_MCC": 0.16356654676842342}
+starting epoch 40
+{"epoch": 40, "train_loss": 0.06443513675590577, "CYP2D6_is_TDI": {"MCC": 0.10140849878621848, "AUROC": 0.5659633114722935, "AP": 0.3109086922595419, "n": 230, "positive_fraction": 0.27391304347826084}, "CYP3A4_is_TDI": {"MCC": 0.270824078416739, "AUROC": 0.7711843952957698, "AP": 0.4306356461283072, "n": 530, "positive_fraction": 0.2037735849056604}, "macro_MCC": 0.18611628860147875}
+Best epoch: 21
+Held-out test metrics: {'CYP2D6_is_TDI': {'MCC': 0.16979849405168793, 'AUROC': 0.5599149388623073, 'AP': 0.33981459926253954, 'n': 222, 'positive_fraction': 0.25675675675675674}, 'CYP3A4_is_TDI': {'MCC': 0.3592190585236292, 'AUROC': 0.774126916953832, 'AP': 0.45695482070525795, 'n': 536, 'positive_fraction': 0.22201492537313433}, 'macro_MCC': 0.26450877628765856}
+
+------------------------------------------------------------
+Sender: LSF System <lsfadmin@hpc.dtu.dk>
+Subject: Job 30291861: <C_tuned_k1-classification-s43> in cluster <dcc> Done
+
+Job <C_tuned_k1-classification-s43> was submitted from host <gbarlogin1> by user <s262130> in cluster <dcc> at Mon Nov 23 13:53:03 2026
+Job was executed on host(s) <4*n-62-20-11>, in queue <gpuv100>, as user <s262130> in cluster <dcc> at Tue Nov 24 09:03:26 2026
+</zhome/cc/6/231735> was used as the home directory.
+</zhome/cc/6/231735/project_repo> was used as the working directory.
+Started at Tue Nov 24 09:03:26 2026
+Terminated at Tue Nov 24 12:07:51 2026
+Results reported at Tue Nov 24 12:07:51 2026
+
+Your job looked like:
+
+------------------------------------------------------------
+# LSBATCH: User input
+#!/bin/bash
+#BSUB -q gpuv100
+#BSUB -J cyp_finetune
+#BSUB -n 4
+#BSUB -R "span[hosts=1]"
+#BSUB -R "rusage[mem=8GB]"
+#BSUB -gpu "num=1:mode=exclusive_process"
+#BSUB -W 04:00
+#BSUB -o outputs/cyp_%J.out
+#BSUB -e outputs/cyp_%J.err
+set -euo pipefail
+
+# Choose the model and task at submission (LSF only passes variables given with -env):
+#   bsub -env "MODEL=morgan_mlp, TASK=classification" < finetune.sh
+# MODEL: atom_jepa | morgan_mlp | rdkit_mlp | morgan_rdkit_mlp | morgan_rdkit_lgbm (see conf/model/)
+# TASK: regression | classification
+# OVERRIDES: extra Hydra overrides separated by spaces, e.g. OVERRIDES="train.epochs=50"
+MODEL="${MODEL:-atom_jepa}"
+TASK="${TASK:-regression}"
+OVERRIDES="${OVERRIDES:-}"
+
+# Submit from the starter directory. Set up this venv BEFORE submitting.
+cd "${LS_SUBCWD:?Submit using bsub from the starter directory}"
+source "${CYP_VENV:-$PWD/.venv}/bin/activate"
+export OMP_NUM_THREADS=4
+export MKL_NUM_THREADS=4
+# Keep Hugging Face cache consistent with the pre-download command in README.
+export HF_HOME="${HF_HOME:-$PWD/.hf_cache}"
+[[ -f "conf/model/$MODEL.yaml" ]] || { echo "Unknown MODEL=$MODEL" >&2; exit 2; }
+case "$TASK" in regression|classification) ;; *) echo "Invalid TASK=$TASK" >&2; exit 2;; esac
+nvidia-smi
+python -c 'import torch; assert torch.cuda.is_available(), "CUDA-enabled PyTorch/GPU required"; print(torch.__version__, torch.version.cuda)'
+
+# Data must be prepared first with: bsub < prepare_data.sh
+for f in train val test; do
+    [[ -f "data/$TASK/$f.csv" ]] || { echo "Missing data/$TASK/$f.csv; run prepare_data.sh first" >&2; exit 2; }
+done
+# Results go to runs/<task>/<model>/<timestamp>/ (set in conf/config.yaml).
+python -u finetune.py model="$MODEL" task="$TASK" seed=42 device=cuda $OVERRIDES
+
+------------------------------------------------------------
+
+Successfully completed.
+
+Resource usage summary:
+
+    CPU time :                                   13907.00 sec.
+    Max Memory :                                 1356 MB
+    Average Memory :                             1263.48 MB
+    Total Requested Memory :                     32768.00 MB
+    Delta Memory :                               31412.00 MB
+    Max Swap :                                   -
+    Max Processes :                              4
+    Max Threads :                                13
+    Run time :                                   11065 sec.
+    Turnaround time :                            80088 sec.
+
+The output (if any) is above this job summary.
+
+
+
+PS:
+
+Read file <outputs/cyp_30291861.err> for stderr output of this job.
+

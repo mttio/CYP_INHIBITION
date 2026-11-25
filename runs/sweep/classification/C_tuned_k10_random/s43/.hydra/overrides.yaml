@@ -1,0 +1,13 @@
+- model=atom_jepa
+- task=classification
+- seed=42
+- device=cuda
+- train.epochs=40
+- model.encoder_lr=1e-5
+- model.readout_lr=3e-4
+- train.weight_decay=1e-3
+- readout.hidden_dim=64
+- train.batch_size=8
+- model.conformers_folder=conformers_k10
+- model.random_conformer=true
+- seed=43

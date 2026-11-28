@@ -144,11 +144,57 @@ class AdaptiveResidualMLPReadout(nn.Module):
         x = self.layers(x)
         return self.output(x)
 
+
+class ConvolutionalMLPReadout(nn.Module):
+    def __init__(
+        self,
+        in_dim,
+        n_targets,
+        channels=5,
+        kernel_size=5,
+        dropout=0.5,
+    ):
+        super().__init__()
+
+        self.in_dim = in_dim
+
+        # self.norm = nn.LayerNorm(in_dim)
+    
+        self.convs = nn.Sequential(
+            nn.Conv1d(
+                in_channels=1, 
+                out_channels=channels,
+                kernel_size=kernel_size,
+                padding="same",
+            ),
+            nn.GELU(),
+            nn.Dropout(dropout),
+            nn.Conv1d(
+                in_channels=channels, 
+                out_channels=channels,
+                kernel_size=kernel_size,
+                padding="same",
+            ),
+            nn.GELU(),
+            nn.Dropout(dropout),
+        )
+
+        self.out = nn.Linear(in_dim*channels, n_targets)
+
+    def forward(self, x: torch.Tensor):
+        # input shape is [1, batch_size, features] and conv1d expects [batch_size, 1, features]
+        # x = self.norm(x)
+        x = self.convs(x.reshape(-1,1,self.in_dim))
+        x = self.out(x.flatten(start_dim=1))
+        return x
+
+
 READOUTS = {
     'linear': LinearReadout, 
     'mlp': MLPReadout, 
     "mlp_residual": ResidualMLPReadout, 
     "mlp_adaptive_residual": AdaptiveResidualMLPReadout,
+    "mlp_conv" : ConvolutionalMLPReadout,
 }
 
 

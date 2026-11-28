@@ -6,6 +6,7 @@ The LightGBM baseline (models/gbm.py, model.type=lightgbm) is handled separately
 from models.atom_jepa import AtomJEPAModel
 from models.baselines import FeatureModel
 from models.chembert import ChemBertModel_77M_MLM, ChemBertModel_77M_MTR, MolFormer
+from models.chembert_with_features import ChemBertWithFeatures
 
 MODELS = {
     'atom_jepa': AtomJEPAModel, 
@@ -14,4 +15,5 @@ MODELS = {
     "chembert_77M_MLM": ChemBertModel_77M_MLM,
     "chembert_100M_MLM": ChemBertModel_77M_MLM,
     "molformer" : MolFormer,
+    "chembert_with_features": ChemBertWithFeatures,
 }

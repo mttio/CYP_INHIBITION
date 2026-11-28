@@ -1,0 +1,25 @@
+# @package _global_
+# Pretrained ChemBert model + morgan / rdkit features
+defaults:
+  - override /readout: mlp
+
+model:
+  name: chembert_with_features
+  type: chembert_with_features
+  featurizers: [morgan, rdkit]
+  morgan:
+    radius: 2
+    n_bits: 1024
+    use_counts: true
+  scaling: quantile       # Fitted on the training split only
+  feature_workers: 4
+  freeze_encoder: false   # true trains only the readout head
+  encoder_lr: 1.0e-5
+  readout_lr: 1.0e-3
+  
+train:
+  epochs: 20
+  batch_size: 64
+  weight_decay: 1.0e-3
+  grad_clip: 10.0
+

@@ -1,0 +1,9 @@
+- model=atom_jepa_mlp_residual
+- task=classification
+- seed=42
+- device=cuda
+- readout.hidden_dim=32
+- readout.num_layers=4
+- readout.expansion=2
+- train.epochs=50
+- model.readout_lr=1e-4

@@ -41,28 +41,6 @@ def conformer(job):
     return key, error                                                           
 
 
-#   Helper function that calculates geometric distance between two conformers
-#   by centering them, and superposing them in the best way, 
-#   then calculating mean squared distance
-def kabsch_rmsd(a, b):                                                           
-    a, b = a - a.mean(0), b - b.mean(0)
-    u, s, vt = np.linalg.svd(a.T @ b)
-    if np.linalg.det(u @ vt) < 0:
-        s[-1] = -s[-1]
-    msd = ((a * a).sum() + (b * b).sum() - 2 * s.sum()) / len(a)
-    return float(np.sqrt(max(msd, 0.)))
-
-
-#   Calculates a diversity metric for all the different conformers 
-#   of a single molecule using the kabsch_rmsd helper function to calculate
-#   the pair-wise distance
-def diversity(path):                                                             
-    with np.load(path) as d:
-        z, pos, n = d['z'], d['pos'], int(d['n_generated'])
-    heavy = pos[:n][:, z > 1] #account only for heavy atoms (z > 1). It's a standard practice apparently...
-    pairs = [kabsch_rmsd(heavy[i], heavy[j]) for i in range(n) for j in range(i + 1, n)]
-    return n, float(np.mean(pairs)) if pairs else float('nan')
-
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
@@ -97,17 +75,14 @@ def main():
             if i % 100 == 0:
                 print(f'Conformers {i}/{len(work)}', flush=True)
     report = pd.DataFrame(results, columns=['key', 'error'])
-    stats = [diversity(folder / f'{key}.npz') for key in report.key]    # calculates the per-molecule diversity metric
-    report['n_generated'] = [n for n, _ in stats]                                
-    report['mean_pairwise_rmsd'] = [rmsd for _, rmsd in stats]                   
+    
+                                 
     report.to_csv(folder / 'conformer_report.csv', index=False)                 
-    rmsd = report.mean_pairwise_rmsd.dropna()                                    # removes NaN lines to have accurate stats
     manifest = {'config': config,                                                # added counts and failures for conformers stats
                 'counts': {'molecules': len(report),
                            'all_k_generated': int((report.n_generated == args.k).sum())},
                 'failed_conformers': int((report.n_generated < args.k).sum()),
-                'heavy_atom_rmsd': {'mean': float(rmsd.mean()) if len(rmsd) else None,  # NEW
-                                    'median': float(rmsd.median()) if len(rmsd) else None}}
+                }
     manifest_path.write_text(json.dumps(manifest, indent=2))
     print(json.dumps(manifest, indent=2))
 

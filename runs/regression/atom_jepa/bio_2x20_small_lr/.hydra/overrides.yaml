@@ -1,0 +1,12 @@
+- model=atom_jepa
+- task=regression
+- seed=42
+- device=cuda
+- model.checkpoint=bio
+- readout.hidden_dim=20
+- train.weight_decay=1e-2
+- model.readout_lr=5e-5
+- model.encoder_lr=5e-6
+- train.epochs=30
+- readout.dropout=0.5
+- readout.num_layers=2

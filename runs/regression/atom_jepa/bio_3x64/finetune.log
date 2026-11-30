@@ -1,0 +1,7 @@
+[2026-11-29 00:49:04,075][httpx2][INFO] - HTTP Request: GET https://huggingface.co/api/agent-harnesses "HTTP/1.1 200 OK"
+[2026-11-29 00:49:04,208][httpx2][INFO] - HTTP Request: HEAD https://huggingface.co/atom-jepa/atom-jepa/resolve/main/bio/config.json "HTTP/1.1 307 Temporary Redirect"
+[2026-11-29 00:49:04,208][huggingface_hub.utils._http][WARNING] - Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[2026-11-29 00:49:04,226][httpx2][INFO] - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/atom-jepa/atom-jepa/bf14d025fc864d689dbad1ac9c55b8b7054af11e/bio%2Fconfig.json?%2Fatom-jepa%2Fatom-jepa%2Fresolve%2Fmain%2Fbio%2Fconfig.json=&etag=%22fbab4248969c707558b615ce1d3fc2be5391b627%22 "HTTP/1.1 200 OK"
+[2026-11-29 00:49:04,287][httpx2][INFO] - HTTP Request: GET https://huggingface.co/api/resolve-cache/models/atom-jepa/atom-jepa/bf14d025fc864d689dbad1ac9c55b8b7054af11e/bio%2Fconfig.json?%2Fatom-jepa%2Fatom-jepa%2Fresolve%2Fmain%2Fbio%2Fconfig.json=&etag=%22fbab4248969c707558b615ce1d3fc2be5391b627%22 "HTTP/1.1 200 OK"
+[2026-11-29 00:49:04,427][httpx2][INFO] - HTTP Request: HEAD https://huggingface.co/atom-jepa/atom-jepa/resolve/main/bio/model.safetensors "HTTP/1.1 302 Found"
+[2026-11-29 00:49:05,536][httpx2][INFO] - HTTP Request: GET https://huggingface.co/api/models/atom-jepa/atom-jepa/xet-read-token/bf14d025fc864d689dbad1ac9c55b8b7054af11e "HTTP/1.1 200 OK"

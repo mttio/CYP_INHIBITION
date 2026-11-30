@@ -1,0 +1,5 @@
+type: mlp_conv
+
+dropout: 0.4
+channels: 5
+kernel_size: 5

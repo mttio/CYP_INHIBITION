@@ -65,6 +65,83 @@ def clean_smiles(smiles):
         return None
 
 
+def nearest_train_similarity(smiles_list, train_smiles):
+    """Per ogni molecola surrogata: la somiglianza di Tanimoto col vicino piu'
+    prossimo nel training reale. Impronte Morgan r=2, 2048 bit."""
+    from rdkit.Chem import rdFingerprintGenerator
+    from rdkit import DataStructs
+    gen = rdFingerprintGenerator.GetMorganGenerator(radius=2, fpSize=2048)
+
+    def fp(s):
+        m = Chem.MolFromSmiles(s) if isinstance(s, str) else None
+        return gen.GetFingerprint(m) if m is not None else None
+
+    ref = [f for f in (fp(s) for s in train_smiles) if f is not None]
+    if not ref:
+        sys.exit('Nessuna impronta valida nel training: impossibile usare --select near|far')
+    out = np.zeros(len(smiles_list))
+    for i, s in enumerate(smiles_list):
+        f = fp(s)
+        out[i] = max(DataStructs.BulkTanimotoSimilarity(f, ref)) if f is not None else 0.0
+        if (i + 1) % 2000 == 0:
+            log(f'  Tanimoto {i + 1}/{len(smiles_list)}')
+    return out
+
+
+def select_subset(sur, mode, n, train_smiles=None):
+    """Sceglie n molecole surrogate su cui allenarsi.
+
+    'all'     -> tutte (comportamento storico, invariato)
+    'random'  -> n a caso, seed 42: e' il CONTROLLO dell'esperimento
+    'snr'     -> le n piu' informative secondo |etichetta - media| / incertezza
+
+    Il criterio 'snr' scarta due categorie inutili insieme: le molecole banali
+    (etichetta vicina alla media, informazione nulla) e quelle su cui il modello
+    di Novartis tirava a indovinare (etichetta estrema ma inaffidabile). Resta il
+    centro utile. La selezione guarda SOLO le etichette surrogate del train:
+    val e test non vengono mai toccati, quindi non c'e' fuga di informazione.
+    """
+    if mode == 'all' or not n or n >= len(sur):
+        return sur
+    if mode == 'random':
+        return sur.sample(n=n, random_state=42).copy()
+
+    if mode in ('near', 'far'):
+        # Selezione per struttura chimica, SENZA guardare le etichette.
+        # 'near': molecole simili al training reale -> minimo scostamento di
+        #         distribuzione, ma poca informazione nuova.
+        # 'far' : molecole chimicamente nuove -> piu' copertura dello spazio
+        #         chimico, ma piu' scostamento.
+        log('  calcolo somiglianza di Tanimoto col training reale...')
+        sim = nearest_train_similarity(sur.canonical_smiles.tolist(), train_smiles)
+        log(f'  similarita\' al vicino piu\' prossimo: '
+            f'mediana={np.median(sim):.3f}  min={sim.min():.3f}  max={sim.max():.3f}')
+        order = np.argsort(-sim if mode == 'near' else sim)[:n]
+        chosen = sur.iloc[np.sort(order)].copy()
+        log(f'  similarita\' nel sottoinsieme scelto: mediana={np.median(sim[order]):.3f}')
+        return chosen
+
+    score = np.zeros(len(sur))
+    used = []
+    for col in PIC50:
+        std_col = col + '_ens_std'
+        if col not in sur.columns or std_col not in sur.columns:
+            continue
+        v = sur[col].astype(float).to_numpy()
+        s = np.clip(sur[std_col].astype(float).to_numpy(), 1e-3, None)
+        z = np.abs(v - np.nanmean(v)) / s
+        top = np.nanmax(z)
+        if not np.isfinite(top) or top <= 0:
+            continue
+        score += np.nan_to_num(z / top)   # normalizzato, cosi' i target pesano uguale
+        used.append(col)
+    if not used:
+        sys.exit('Nessuna colonna *_ens_std trovata: impossibile usare --select snr')
+    log(f'  punteggio SNR calcolato su: {", ".join(used)}')
+    order = np.argsort(-score)[:n]
+    return sur.iloc[np.sort(order)].copy()
+
+
 def conformer(job):
     """Stesso protocollo di prepare_data.py: 1 conformero, seed 42, MMFF 500."""
     from atom_jepa.conformers import smiles_to_samples
@@ -91,7 +168,10 @@ def main():
     p.add_argument('--surrogate', type=Path, default=Path('novartis_surrogate_clean.csv'))
     p.add_argument('--data', type=Path, default=Path('data'))
     p.add_argument('--out', type=Path, required=True, help='nuova cartella dati')
-    p.add_argument('--mode', choices=['mix', 'recalibrate'], default='mix')
+    p.add_argument('--mode', choices=['mix', 'recalibrate', 'quantile'], default='mix')
+    p.add_argument('--select', choices=['all', 'snr', 'random', 'near', 'far'], default='all',
+                   help="quali molecole surrogate tenere: tutte, le piu' informative, o a caso")
+    p.add_argument('--n', type=int, help='quante tenerne (serve con --select snr|random)')
     p.add_argument('--workers', type=int, default=8)
     p.add_argument('--limit', type=int, help='prova veloce: solo N molecole surrogate')
     args = p.parse_args()
@@ -130,6 +210,19 @@ def main():
     log(f'  sovrapposti al progetto, rimossi: {before - len(sur)}')
     log(f'  molecole surrogate usabili: {len(sur)}')
 
+    # ------------------------------------------------------------- 3b (nuovo)
+    if args.select != 'all':
+        if not args.n:
+            sys.exit('--select snr|random richiede anche --n')
+        before = len(sur)
+        sur = select_subset(sur, args.select, args.n,
+                            train_smiles=splits[('regression', 'train')].canonical_smiles.tolist())
+        log(f'Selezione "{args.select}": {before} -> {len(sur)} molecole')
+        for col in PIC50:
+            if col in sur.columns:
+                log(f'  {col}: sd={sur[col].std():.3f} '
+                    f'range=[{sur[col].min():.2f}, {sur[col].max():.2f}]')
+
     # -------------------------------------------------------------------- 4
     kobs = 10 ** sur.log_kobs
     weak = (kobs >= KOBS_NEG) & (kobs <= KOBS_POS)
@@ -144,7 +237,24 @@ def main():
     calibration = {}
     for sur_col, proj_col in PIC50.items():
         values = sur[sur_col].astype(float)
-        if args.mode == 'recalibrate':
+        if args.mode == 'quantile':
+            # Mappa i quantili invece di media e sd: la distribuzione surrogata
+            # assume ESATTAMENTE la forma di quella reale, code comprese. La
+            # ricalibrazione lineare correggeva solo i primi due momenti e
+            # lasciava le etichette schiacciate verso il centro.
+            ref = splits[('regression', 'train')][proj_col].dropna().to_numpy()
+            ranks = values.rank(pct=True, method='average').to_numpy()
+            mapped = np.quantile(np.sort(ref), np.clip(ranks, 0.0, 1.0))
+            calibration[proj_col] = {
+                'method': 'quantile_mapping',
+                'surrogate_range': [float(values.min()), float(values.max())],
+                'train_range': [float(ref.min()), float(ref.max())],
+                'surrogate_sd': float(values.std()), 'train_sd': float(ref.std())}
+            log(f'  quantile-mapped {proj_col}: '
+                f'[{values.min():.2f}, {values.max():.2f}] -> '
+                f'[{mapped.min():.2f}, {mapped.max():.2f}]')
+            values = pd.Series(mapped, index=values.index)
+        elif args.mode == 'recalibrate':
             # Statistiche SOLO dal training del progetto: nessuna fuga da val/test.
             ref = splits[('regression', 'train')][proj_col].dropna()
             mu_p, sd_p = float(ref.mean()), float(ref.std())
@@ -206,7 +316,8 @@ def main():
                         'train_totale': len(train)}
         log(f'{task}: {len(base)} reali + {len(extra)} surrogate = {len(train)}')
 
-    report = {'mode': args.mode, 'surrogate_file': str(args.surrogate),
+    report = {'mode': args.mode, 'select': args.select, 'select_n': args.n,
+              'surrogate_file': str(args.surrogate),
               'surrogate_input_rows': start, 'surrogate_used': len(sur),
               'conformer_failures': len(failed), 'counts': counts,
               'tdi_thresholds': {'negative_below': KOBS_NEG, 'positive_above': KOBS_POS,

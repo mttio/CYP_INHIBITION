@@ -1,0 +1,8 @@
+- model=atom_jepa
+- task=classification
+- seed=42
+- device=cuda
+- train.epochs=25
+- train.weight_decay=0.1
+- readout.dropout=0.3
+- seed=44

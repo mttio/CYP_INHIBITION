@@ -1,0 +1,8 @@
+- model=atom_jepa
+- task=classification
+- seed=42
+- device=cuda
+- train.epochs=25
+- train.batch_size=16
+- model.readout_lr=3e-3
+- seed=43

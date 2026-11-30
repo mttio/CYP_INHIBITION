@@ -1,0 +1,10 @@
+- model=atom_jepa
+- task=regression
+- seed=42
+- device=cuda
+- model.checkpoint=bio
+- readout=linear
+- model.readout_lr=1e-4
+- model.encoder_lr=5e-6
+- train.epochs=20
+- train.batch_size=16

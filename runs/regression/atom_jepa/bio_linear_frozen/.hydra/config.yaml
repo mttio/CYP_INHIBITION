@@ -1,0 +1,21 @@
+task: regression
+data: data
+seed: 42
+device: cuda
+readout:
+  type: linear
+model:
+  name: atom_jepa
+  type: atom_jepa
+  checkpoint: bio
+  precision: fp32
+  freeze_encoder: true
+  encoder_lr: 5.0e-06
+  readout_lr: 0.0001
+  conformers_folder: conformers
+  random_conformer: false
+train:
+  epochs: 40
+  batch_size: 16
+  weight_decay: 0.0001
+  grad_clip: 1.0

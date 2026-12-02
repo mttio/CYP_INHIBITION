@@ -1,0 +1,13 @@
+- model=atom_jepa
+- task=regression
+- seed=42
+- device=cuda
+- model.checkpoint=bio
+- readout=mlp
+- readout.hidden_dim=128
+- train.weight_decay=1e-2
+- model.readout_lr=1e-4
+- model.encoder_lr=5e-6
+- train.epochs=40
+- train.batch_size=16
+- model.freeze_encoder=true

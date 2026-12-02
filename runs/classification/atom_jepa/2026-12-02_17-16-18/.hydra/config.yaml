@@ -1,0 +1,21 @@
+task: classification
+data: data
+seed: 42
+device: cuda
+readout:
+  type: linear
+model:
+  name: atom_jepa
+  type: atom_jepa
+  checkpoint: bio
+  precision: fp32
+  freeze_encoder: false
+  encoder_lr: 1.0e-05
+  readout_lr: 0.0001
+  conformers_folder: conformers_k10
+  random_conformer: true
+train:
+  epochs: 20
+  batch_size: 8
+  weight_decay: 0.01
+  grad_clip: 1.0

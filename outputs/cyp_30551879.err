@@ -1,0 +1,22 @@
+Error executing job with overrides: ['model=atom_jepa', 'task=regression', 'seed=42', 'device=cuda', 'model.checkpoint=bio', 'readout=linear', 'model.readout_lr=1e-4', 'train.epochs=20', 'train.weight_decay=1e-2', 'model.conformers_folder=conformers_k10', 'model.random_conformer=true']
+Traceback (most recent call last):
+  File "/zhome/cc/6/231735/project_repo/finetune.py", line 193, in main
+    predict_frame = train_torch(cfg, train, val, targets, task, data, out)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/zhome/cc/6/231735/project_repo/finetune.py", line 86, in train_torch
+    model = MODELS[cfg.model.type](cfg.model, cfg.readout, len(targets), data, cfg.device)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/zhome/cc/6/231735/project_repo/models/atom_jepa.py", line 39, in __init__
+    self.encoder = AtomJEPA.from_pretrained(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/zhome/cc/6/231735/project_repo/.venv/lib/python3.12/site-packages/atom_jepa/api.py", line 94, in from_pretrained
+    encoder, config, _ = load_pretrained_encoder(name_or_path, device)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/zhome/cc/6/231735/project_repo/.venv/lib/python3.12/site-packages/atom_jepa/checkpoint.py", line 75, in load_pretrained_encoder
+    ckpt = read_checkpoint(ckpt_path, device)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/zhome/cc/6/231735/project_repo/.venv/lib/python3.12/site-packages/atom_jepa/checkpoint.py", line 40, in read_checkpoint
+    raise FileNotFoundError(f"no checkpoint at {ckpt_path!r}; pass a local .pt / folder or "
+FileNotFoundError: no checkpoint at 'bio'; pass a local .pt / folder or one of the released encoders ('molecules', 'crystals')
+
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.

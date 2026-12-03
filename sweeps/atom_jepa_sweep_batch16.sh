@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 set -euo pipefail
 
 MODEL="${MODEL:-atom_jepa}"

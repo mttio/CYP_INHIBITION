@@ -1,17 +1,7 @@
-#!/bin/bash
-#BSUB -q hpc
-#BSUB -J cyp_integrate
-#BSUB -n 8
-#BSUB -R "span[hosts=1]"
-#BSUB -R "rusage[mem=2GB]"
-#BSUB -W 04:00
-#BSUB -o outputs/cyp_integrate_%J.out
-#BSUB -e outputs/cyp_integrate_%J.err
+
 set -euo pipefail
 
-# Scegli la modalita' e la cartella al momento della sottomissione:
-#   bsub -env "OUT=data_mix, MODE=mix" < integrate_surrogate.sh
-#   bsub -env "OUT=data_recal, MODE=recalibrate" < integrate_surrogate.sh
+
 OUT="${OUT:-data_mix}"
 MODE="${MODE:-mix}"
 

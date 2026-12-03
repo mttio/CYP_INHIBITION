@@ -1,4 +1,13 @@
-#!/usr/bin/env python3
+#!/bin/bash
+#BSUB -q gpul40s
+#BSUB -J "cyp_sweep[1-48]%4"
+#BSUB -n 4
+#BSUB -R "span[hosts=1]"
+#BSUB -R "rusage[mem=8GB]"
+#BSUB -gpu "num=1:mode=exclusive_process"
+#BSUB -W 05:00
+#BSUB -o outputs/sweep_%J_%I.out
+#BSUB -e outputs/sweep_%J_%I.err
 set -euo pipefail
 
 MODEL="${MODEL:-atom_jepa}"

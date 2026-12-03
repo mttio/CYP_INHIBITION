@@ -1,19 +1,5 @@
 #!/usr/bin/env python3
 """Confronto statistico appaiato fra due run, sul validation set.
-
-Regressione: t-test appaiato sulle distanze ST-RAE per molecola (Setup I).
-Classificazione: test di McNemar sulle decisioni alla soglia 0.5.
-
-Entrambi i test sono APPAIATI: le due configurazioni vengono valutate sulle
-stesse identiche molecole, quindi si confrontano le perdite molecola per
-molecola invece delle medie. Molto piu' sensibile.
-
-Uso:
-    python compare_runs.py runs/regression/atom_jepa/<A> runs/regression/atom_jepa/<B>
-
-A = riferimento, B = configurazione alternativa.
-Per la regressione un valore positivo di differenza significa che B e' PEGGIO.
-Per la classificazione un valore positivo significa che B e' MEGLIO.
 """
 import argparse
 import json

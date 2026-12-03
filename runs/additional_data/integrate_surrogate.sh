@@ -1,4 +1,12 @@
-
+#!/bin/bash
+#BSUB -q hpc
+#BSUB -J cyp_integrate
+#BSUB -n 8
+#BSUB -R "span[hosts=1]"
+#BSUB -R "rusage[mem=2GB]"
+#BSUB -W 04:00
+#BSUB -o outputs/cyp_integrate_%J.out
+#BSUB -e outputs/cyp_integrate_%J.err
 set -euo pipefail
 
 

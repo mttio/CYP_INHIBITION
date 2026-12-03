@@ -1,0 +1,94 @@
+
+------------------------------------------------------------
+Sender: LSF System <lsfadmin@hpc.dtu.dk>
+Subject: Job 30487690[2]: <cyp_finetune[1-3]%2> in cluster <dcc> Exited
+
+Job <cyp_finetune[1-3]%2> was submitted from host <hpclogin1> by user <s263760> in cluster <dcc> at Mon Nov 30 14:06:29 2026
+Job was executed on host(s) <4*n-62-20-16>, in queue <gpuv100>, as user <s263760> in cluster <dcc> at Mon Nov 30 14:15:26 2026
+</zhome/e0/a/233935> was used as the home directory.
+</zhome/e0/a/233935/deep_learning_cyp> was used as the working directory.
+Started at Mon Nov 30 14:15:26 2026
+Terminated at Mon Nov 30 14:15:28 2026
+Results reported at Mon Nov 30 14:15:28 2026
+
+Your job looked like:
+
+------------------------------------------------------------
+# LSBATCH: User input
+#!/bin/bash
+#BSUB -q gpuv100
+#BSUB -J "cyp_finetune[1-3]%2"
+#BSUB -n 4
+#BSUB -R "span[hosts=1]"
+#BSUB -R "rusage[mem=8GB]"
+#BSUB -gpu "num=1"
+#BSUB -W 04:00
+#BSUB -o outputs/cyp_%J_%I.out
+#BSUB -e outputs/cyp_%J_%I.err
+
+set -euo pipefail
+
+MODEL="${MODEL:-atom_jepa}"
+TASK="${TASK:-regression}"
+
+cd "${LS_SUBCWD:?Submit from the starter directory}"
+
+mkdir -p outputs/completed
+
+# ---------------------------------------------------------------------------
+# Configs already finished in earlier runs (from outputs/*.out SUCCESS lines).
+# Their markers are (re)created here, so they are skipped even if the
+# outputs/completed/ folder on the cluster is missing them.
+# ---------------------------------------------------------------------------
+# Hyperparameter search space (3 x 2 x 2 x 4 x 1 = 48 configs)
+# Keep this list fixed: array index N always maps to the same config.
+ENCODER_LRS= (3e-1)
+READOUT_LRS=(1e-3)
+WEIGHT_DECAYS=(1e-2)
+HIDDEN_DIMS=(64,128,512)
+BATCH_SIZES=(8)
+
+CONFIGS=()
+for encoder_lr in "${ENCODER_LRS[@]}"; do
+    for readout_lr in "${READOUT_LRS[@]}"; do
+        for weight_decay in "${WEIGHT_DECAYS[@]}"; do
+            for hidden_dim in "${HIDDEN_DIMS[@]}"; do
+                for batch_size in "${BATCH_SIZES[@]}"; do
+                    CONFIGS+=("$encoder_lr|$readout_lr|$weight_decay|$hidden_dim|$batch_size")
+                done
+            done
+        done
+    done
+done
+
+TOTAL=${#CONFIGS[@]}
+INDEX=$((LSB_JOBINDEX - 1))
+
+if (( INDEX < 0 || INDEX >= TOTAL )); then
+
+(... more ...)
+------------------------------------------------------------
+
+Exited with exit code 2.
+
+Resource usage summary:
+
+    CPU time :                                   0.44 sec.
+    Max Memory :                                 -
+    Average Memory :                             -
+    Total Requested Memory :                     32768.00 MB
+    Delta Memory :                               -
+    Max Swap :                                   -
+    Max Processes :                              -
+    Max Threads :                                -
+    Run time :                                   2 sec.
+    Turnaround time :                            539 sec.
+
+The output (if any) is above this job summary.
+
+
+
+PS:
+
+Read file <outputs/cyp_30487690_2.err> for stderr output of this job.
+

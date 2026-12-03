@@ -1,0 +1,38 @@
+==========================================
+Job ID: 30548975
+Array index: 6 / 18
+Configuration: linear_s44
+Overrides: train.weight_decay=1e-3 readout=linear
+Run dir: runs/hp_enc3e-5/linear/s44
+==========================================
+Wed Dec  2 22:58:33 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.196.07             Driver Version: 580.196.07     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  Tesla V100-PCIE-16GB           On  |   00000000:AF:00.0 Off |                    0 |
+| N/A   32C    P0             26W /  250W |       0MiB /  16384MiB |      0%   E. Process |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+PyTorch: 2.6.0+cu124
+CUDA: 12.4
+GPU: Tesla V100-PCIE-16GB
+{'task': 'regression', 'data': 'data', 'seed': 44, 'device': 'cuda', 'readout': {'type': 'linear'}, 'model': {'name': 'atom_jepa', 'type': 'atom_jepa', 'checkpoint': 'molecules', 'precision': 'fp32', 'freeze_encoder': False, 'encoder_lr': 3e-05, 'readout_lr': 0.0003}, 'train': {'epochs': 20, 'batch_size': 8, 'weight_decay': 0.001, 'grad_clip': 1.0}}
+[2026-12-02 22:58:52,001][httpx2][INFO] - HTTP Request: HEAD https://huggingface.co/atom-jepa/atom-jepa/resolve/main/molecules/config.json "HTTP/1.1 307 Temporary Redirect"
+[2026-12-02 22:58:52,002][huggingface_hub.utils._http][WARNING] - Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[2026-12-02 22:58:52,019][httpx2][INFO] - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/atom-jepa/atom-jepa/bf14d025fc864d689dbad1ac9c55b8b7054af11e/molecules%2Fconfig.json?%2Fatom-jepa%2Fatom-jepa%2Fresolve%2Fmain%2Fmolecules%2Fconfig.json=&etag=%226cb64adb26de2e2cb428cebafd2d190e5456b443%22 "HTTP/1.1 200 OK"
+[2026-12-02 22:58:52,150][httpx2][INFO] - HTTP Request: HEAD https://huggingface.co/atom-jepa/atom-jepa/resolve/main/molecules/model.safetensors "HTTP/1.1 302 Found"
+[atom-jepa] molecules: device=cuda, precision=fp32, cuequivariance=off, compile=off
+  we recommend compile=True for larger jobs
+starting epoch 1

@@ -10,8 +10,8 @@
 set -euo pipefail
 
 # Submit from the starter directory. Set up this venv BEFORE submitting.
-cd "${LS_SUBCWD:?Submit using bsub from the starter directory}"
-source "${CYP_VENV:-$PWD/.venv}/bin/activate"
+cd ~/deep_learning_cyp
+source .venv/bin/activate
 export OMP_NUM_THREADS=1
 export MKL_NUM_THREADS=1
 

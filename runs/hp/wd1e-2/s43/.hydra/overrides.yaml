@@ -1,0 +1,10 @@
+- model=atom_jepa
+- task=regression
+- seed=43
+- device=cuda
+- model.encoder_lr=1e-5
+- model.readout_lr=3e-4
+- train.batch_size=8
+- train.epochs=20
+- train.weight_decay=1e-2
+- readout.hidden_dim=64

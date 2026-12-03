@@ -1,4 +1,0 @@
-- model=morgan_mlp
-- task=classification
-- seed=42
-- device=cuda

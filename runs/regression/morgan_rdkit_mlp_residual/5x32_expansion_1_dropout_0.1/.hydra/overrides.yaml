@@ -1,8 +1,0 @@
-- task=regression
-- model=morgan_rdkit_mlp_residual
-- readout.hidden_dim=32
-- readout.num_layers=5
-- readout.dropout=0.1
-- train.epochs=200
-- model.readout_lr=1.0e-5
-- readout.expansion=1

@@ -1,0 +1,24 @@
+Loaded dependency [python3/3.11.13]: sqlite3/3.50.1
+Loaded dependency [python3/3.11.13]: gcc/14.3.0-binutils-2.44
+Loaded module: python3/3.11.13
+
+Loading python3/3.11.13
+  Loading requirement: sqlite3/3.50.1 gcc/14.3.0-binutils-2.44
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Error executing job with overrides: ['model=atom_jepa', 'task=regression', 'seed=42', 'device=cuda', 'model.encoder_lr=5e-6', 'model.readout_lr=5e-5', 'train.weight_decay=1e-2', 'train.epochs=50', 'readout.hidden_dim=128', 'train.batch_size=32']
+Traceback (most recent call last):
+  File "/zhome/e0/a/233935/deep_learning_cyp/finetune.py", line 196, in main
+    predict_frame = train_torch(cfg, train, val, targets, task, data, out)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/zhome/e0/a/233935/deep_learning_cyp/finetune.py", line 138, in train_torch
+    model.load_state_dict(saved['model'])
+  File "/zhome/e0/a/233935/deep_learning_cyp/.venv/lib/python3.11/site-packages/torch/nn/modules/module.py", line 2581, in load_state_dict
+    raise RuntimeError(
+RuntimeError: Error(s) in loading state_dict for AtomJEPAModel:
+	size mismatch for readout.mlp.0.weight: copying a param with shape torch.Size([64, 256]) from checkpoint, the shape in current model is torch.Size([128, 256]).
+	size mismatch for readout.mlp.0.bias: copying a param with shape torch.Size([64]) from checkpoint, the shape in current model is torch.Size([128]).
+	size mismatch for readout.mlp.3.weight: copying a param with shape torch.Size([64, 64]) from checkpoint, the shape in current model is torch.Size([128, 128]).
+	size mismatch for readout.mlp.3.bias: copying a param with shape torch.Size([64]) from checkpoint, the shape in current model is torch.Size([128]).
+	size mismatch for readout.mlp.6.weight: copying a param with shape torch.Size([4, 64]) from checkpoint, the shape in current model is torch.Size([4, 128]).
+
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.

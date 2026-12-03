@@ -1,26 +1,5 @@
 #!/usr/bin/env python3
-"""Costruisce un dataset esteso: dati del progetto + dataset surrogato Novartis.
-
-Cosa fa, nell'ordine:
-  1. pulisce gli SMILES surrogati (toglie sali, canonicalizza, scarta gli invalidi)
-  2. rimuove i duplicati interni
-  3. rimuove OGNI molecola che compare in qualunque split del progetto
-     (val e test per non falsare la valutazione, train perche' li' c'e' gia'
-      l'etichetta sperimentale, che e' migliore)
-  4. mappa log_kobs -> etichetta binaria TDI scartando i 'weak positive'
-  5. opzionale: ricalibra i pIC50 surrogati su media e deviazione standard
-     del training set del progetto (--mode recalibrate)
-  6. genera i conformeri 3D con lo STESSO protocollo di prepare_data.py
-  7. scrive una nuova cartella dati con train esteso e val/test INVARIATI
-
-Uso:
-    python integrate_surrogate.py --out data_mix
-    python integrate_surrogate.py --out data_recal --mode recalibrate
-    python integrate_surrogate.py --out data_mix --limit 50   # prova veloce
-
-I file originali in data/ non vengono modificati. I conformeri nuovi vengono
-scritti in data/conformers/, che e' indicizzata per hash dello SMILES: aggiungere
-file non tocca nulla di esistente, e cosi' non si duplicano gigabyte su disco.
+"""Costruisco un dataset esteso: dati del progetto + dataset surrogato Novartis.
 """
 import argparse
 from concurrent.futures import ProcessPoolExecutor

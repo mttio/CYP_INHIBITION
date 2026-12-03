@@ -1,11 +1,5 @@
 #!/usr/bin/env python3
-"""Confronta il dataset surrogato Novartis con gli split del progetto CYP.
-
-Non modifica niente: legge, confronta e stampa. Serve a decidere se e come
-integrare i dati esterni prima di scrivere la pipeline vera.
-
-Uso (dalla cartella dtu-cyp-project, con il venv attivo):
-    python explore_surrogate.py novartis_surrogate_clean.csv
+"""Confronto il dataset surrogato Novartis con gli split del progetto CYP.
 """
 import sys
 from pathlib import Path
